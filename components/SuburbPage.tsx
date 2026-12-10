@@ -177,9 +177,20 @@ export default function SuburbPage({ slug }: { slug: string }) {
       <BreadcrumbBar trail={areasChildTrail(s.name)} id={`${url}#breadcrumb`} />
 
       {/* ── HERO ──────────────────────────────────────────── */}
-      <section className={styles.hero}>
+      {/* The copy column carries no .reveal, on purpose. Its lead paragraph is
+          this page's LCP element, and .reveal starts at opacity 0 — so the
+          largest text on the page was invisible in the first painted frame and
+          only appeared once ScrollEffects had hydrated. Lighthouse scores a
+          text LCP that lands in the first frame as first paint; one frame
+          later and it is charged for every request that finished by then,
+          the map below included. That was the 7 s LCP.
+
+          hero-reveal keeps the quick-facts card's entrance, run as a CSS
+          animation from first paint (see globals.css) rather than waiting on
+          JavaScript. */}
+      <section className={`${styles.hero} hero-reveal`}>
         <div className={styles.heroGrid}>
-          <div className="reveal">
+          <div>
             <div className="eyebrow">{s.eyebrow}</div>
             <h1><Heading h={s.h1} /></h1>
             <p className={styles.lead}>{s.lead}</p>
@@ -198,7 +209,7 @@ export default function SuburbPage({ slug }: { slug: string }) {
             </div>
           </div>
 
-          <div className={`${styles.qcard} reveal`} style={{ transitionDelay: '.08s' }}>
+          <div className={`${styles.qcard} reveal`} style={{ animationDelay: '.08s' }}>
             <div className={styles.qhead}>{s.name} at a glance</div>
             <div className={styles.qsub}>The essentials for getting to us</div>
             <div className={styles.qrow}>

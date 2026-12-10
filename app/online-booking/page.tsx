@@ -18,10 +18,19 @@ export default function BookingPage() {
   return (
     <main>
 
-      {/* ── BOOK ONLINE ──────────────────────────────────── */}
-      <section className="sec">
+      {/* ── BOOK ONLINE ──────────────────────────────────────
+          The heading carries no .reveal, on purpose. The h1 is this page's LCP
+          element, and .reveal starts at opacity 0 — so it was invisible in the
+          first painted frame and only appeared once ScrollEffects had
+          hydrated. Lighthouse scores a text LCP that lands in the first frame
+          as first paint; one frame later and it is charged for every request
+          that finished by then, the booking widget's 2.5 MB included.
+
+          hero-reveal keeps the card's entrance, run as a CSS animation from
+          first paint (see globals.css) rather than waiting on JavaScript. */}
+      <section className="sec hero-reveal">
         <div className="container">
-          <div className="sec-head center reveal">
+          <div className="sec-head center">
             <div className="eyebrow">Real-time availability</div>
             <h1 className="h2">Book an appointment: pick a time that <em>works for you</em></h1>
           </div>

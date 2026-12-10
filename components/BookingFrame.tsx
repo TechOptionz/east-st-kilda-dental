@@ -1,11 +1,42 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { track, trackBookingStart } from '@/lib/analytics'
-import { BOOKING_URL } from '@/lib/business'
+import { BOOKING_URL, business, telHref } from '@/lib/business'
+
+/** Open the widget regardless if its load event has not arrived by now. */
+const REVEAL_TIMEOUT_MS = 12000
 
 /**
- * The embedded booking system on /online-booking.
+ * The embedded booking system on /online-booking and the new-patient page.
+ *
+ * LOADING
+ *
+ * The widget is the practice software's own page in a cross-origin iframe:
+ * about 2.5 MB over thirty requests, and it rearranges itself twice while it
+ * builds. Layout shifts inside a visible iframe count towards the page that
+ * embeds it, so those two moves were this page's whole CLS (0.13) — nothing in
+ * our own markup moved at all. Reserving the frame's height does not help,
+ * because the height was never the thing changing.
+ *
+ * So the frame is handled in three steps:
+ *
+ *   1. The server renders only a placeholder — a line saying the times are
+ *      loading, and the phone number — in a stage of the widget's final height.
+ *      Nothing third-party is in the HTML, so nothing third-party is on the
+ *      critical path or holds up the window's load event.
+ *
+ *   2. Once the page has hydrated and the stage is near the viewport, the
+ *      iframe is given its src. It loads inside a zero-height clip: full size
+ *      as far as the widget can tell, but with no visible area, so the moves it
+ *      makes while building are neither seen nor counted.
+ *
+ *   3. When the frame reports loaded, the clip opens and the placeholder goes.
+ *      The widget's shifts all land before its load event (measured: ~600 ms
+ *      before), so what appears is the finished form. The stage is the same
+ *      height throughout, so the swap moves nothing on our side either.
+ *
+ * MEASURING
  *
  * The booking runs on the practice software's own domain inside this iframe, so
  * a completed booking is invisible to us — the browser will not let a parent
@@ -14,8 +45,9 @@ import { BOOKING_URL } from '@/lib/business'
  *
  * Two things can honestly be measured from out here:
  *
- *   booking_widget_view — the frame was scrolled into view. Fires once, not on
- *     page load, which would count everyone who bounced off the hero.
+ *   booking_widget_view — the widget's place on the page was scrolled into
+ *     view. Fires once, not on page load, which would count everyone who
+ *     bounced off the hero.
  *
  *   booking_start — the visitor began using it. A click, tap or keystroke that
  *     lands inside a cross-origin frame moves the browser's focus into it, and
@@ -28,16 +60,52 @@ import { BOOKING_URL } from '@/lib/business'
  * problem, not the page.
  */
 export default function BookingFrame() {
-  const ref = useRef<HTMLIFrameElement>(null)
+  const stageRef = useRef<HTMLDivElement>(null)
+  const frameRef = useRef<HTMLIFrameElement>(null)
+  /** The iframe has been given its src. */
+  const [requested, setRequested] = useState(false)
+  /** The widget has finished loading and is on show. */
+  const [ready, setReady] = useState(false)
+
+  // Step 2: ask for the widget once the stage is within reach of the viewport.
+  // On /online-booking that is straight after hydration; on the new-patient
+  // page, where it sits a long way down, it is when the reader gets near it.
+  useEffect(() => {
+    const stage = stageRef.current
+    if (!stage) return
+    if (typeof IntersectionObserver === 'undefined') {
+      setRequested(true)
+      return
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return
+        setRequested(true)
+        observer.disconnect()
+      },
+      { rootMargin: '600px 0px' },
+    )
+    observer.observe(stage)
+    return () => observer.disconnect()
+  }, [])
+
+  // Step 3's safety net: a frame that never reports loaded still gets shown,
+  // so nobody is left looking at the placeholder.
+  useEffect(() => {
+    if (!requested || ready) return
+    const timer = window.setTimeout(() => setReady(true), REVEAL_TIMEOUT_MS)
+    return () => window.clearTimeout(timer)
+  }, [requested, ready])
 
   useEffect(() => {
-    const el = ref.current
-    if (!el) return
+    const stage = stageRef.current
+    if (!stage) return
 
     let poll: number | undefined
 
     function check() {
-      if (document.activeElement !== el) return
+      const frame = frameRef.current
+      if (!frame || document.activeElement !== frame) return
       trackBookingStart('widget')
       stop()
     }
@@ -57,6 +125,9 @@ export default function BookingFrame() {
        window it blurred, so the same check also runs on a slow timer. */
     poll = window.setInterval(check, 1000)
 
+    // Watches the stage rather than the iframe: the stage holds the widget's
+    // place from first paint, where the frame has no visible area until it
+    // has loaded.
     let observer: IntersectionObserver | undefined
     if (typeof IntersectionObserver !== 'undefined') {
       observer = new IntersectionObserver(
@@ -69,7 +140,7 @@ export default function BookingFrame() {
         },
         { threshold: 0.3 },
       )
-      observer.observe(el)
+      observer.observe(stage)
     }
 
     return () => {
@@ -79,12 +150,32 @@ export default function BookingFrame() {
   }, [])
 
   return (
-    <iframe
-      ref={ref}
-      className="embed-frame"
-      src={BOOKING_URL}
-      title="Book an appointment at East St Kilda Dental"
-      loading="lazy"
-    />
+    <div ref={stageRef} className="embed-stage" data-ready={ready ? 'true' : 'false'}>
+      <div className="embed-placeholder" aria-hidden={ready}>
+        <span className="embed-spinner" aria-hidden="true" />
+        <p className="embed-placeholder-title" role="status">Loading live appointment times&hellip;</p>
+        <p className="embed-placeholder-sub">
+          Rather talk to someone? Call{' '}
+          <a href={telHref} tabIndex={ready ? -1 : undefined}>{business.telephoneDisplay}</a>
+        </p>
+        <noscript>
+          <p className="embed-placeholder-sub">
+            Online booking needs JavaScript.{' '}
+            <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">Open the booking page directly</a>.
+          </p>
+        </noscript>
+      </div>
+      <div className="embed-clip">
+        {requested && (
+          <iframe
+            ref={frameRef}
+            className="embed-frame"
+            src={BOOKING_URL}
+            title="Book an appointment at East St Kilda Dental"
+            onLoad={() => setReady(true)}
+          />
+        )}
+      </div>
+    </div>
   )
 }
