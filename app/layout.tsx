@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Cormorant_Garamond, Hanken_Grotesk } from 'next/font/google'
+import localFont from 'next/font/local'
 import './globals.css'
 import ScrollEffects from '@/components/ScrollEffects'
 import DetailsMotion from '@/components/DetailsMotion'
@@ -12,19 +12,44 @@ import { Analytics as VercelAnalytics } from '@vercel/analytics/next'
 import { SITE_URL, business } from '@/lib/business'
 import { SHARE_IMAGE } from '@/lib/seo'
 
-const cormorant = Cormorant_Garamond({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  style: ['normal', 'italic'],
+/*
+ * Both typefaces are served from files in app/fonts, not fetched by
+ * next/font/google.
+ *
+ * next/font/google downloads the fonts from Google at build time, so every
+ * build depended on what Google's CSS endpoint returned at that moment. In
+ * December 2026 it began intermittently answering with font URLs that carry no
+ * file extension, which this version of Next cannot parse — the build died in
+ * the font loader with "Cannot read properties of null (reading '1')", on
+ * Vercel and locally alike, with nothing wrong in the code. Local files take
+ * the network out of the build.
+ *
+ * The files are the same ones Google was serving: the variable-weight Latin
+ * subset of each face (Cormorant Garamond v21, Hanken Grotesk v12, both under
+ * the SIL Open Font License). One file covers every weight from 400 to 700,
+ * hence the weight range. Latin only — the subset that was preloaded before,
+ * and the only one this site's copy uses. To update a face, download its
+ * variable woff2 from Google Fonts and replace the file.
+ *
+ * adjustFontFallback sizes the system fallback to each face's metrics, as the
+ * Google loader did, so the swap from fallback to web font does not move text.
+ */
+const cormorant = localFont({
+  src: [
+    { path: './fonts/cormorant-garamond-latin.woff2', weight: '400 700', style: 'normal' },
+    { path: './fonts/cormorant-garamond-italic-latin.woff2', weight: '400 700', style: 'italic' },
+  ],
   variable: '--font-display',
   display: 'swap',
+  adjustFontFallback: 'Times New Roman',
 })
 
-const hanken = Hanken_Grotesk({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+const hanken = localFont({
+  src: './fonts/hanken-grotesk-latin.woff2',
+  weight: '400 700',
   variable: '--font-body',
   display: 'swap',
+  adjustFontFallback: 'Arial',
 })
 
 export const viewport: Viewport = {

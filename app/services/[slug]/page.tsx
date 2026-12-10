@@ -7,7 +7,9 @@ import JsonLd from '@/components/JsonLd'
 import Photo from '@/components/Photo'
 import ServicePractitioners from '@/components/ServicePractitioners'
 import ServiceEducation from '@/components/ServiceEducation'
+import SuburbLinks from '@/components/SuburbLinks'
 import { services, getService, relatedSub, type ServiceData } from '@/data/services'
+import { suburbsFor } from '@/data/suburbs'
 import { withSocial } from '@/lib/seo'
 import { SCHEMA_ID, SITE_URL, business, comprehensiveCareVisit, telHref } from '@/lib/business'
 import s from '../service.module.css'
@@ -134,6 +136,7 @@ export default async function ServicePage({ params }: Props) {
   const badge = heroBadge(service)
   const stats = [...SHARED_STATS, service.stat ?? FALLBACK_STAT]
   const subject = service.shortName ?? service.h1em
+  const localSuburbs = suburbsFor(`/services/${slug}`)
   const detailPhoto = supportPhoto(service.detailImage, service.detailAlt, DETAIL_PHOTO)
   const whoPhoto = supportPhoto(service.whoImage, service.whoAlt, WHO_PHOTO)
   const quotePhoto = supportPhoto(service.quoteImage, service.quoteAlt, QUOTE_PHOTO)
@@ -552,9 +555,16 @@ export default async function ServicePage({ params }: Props) {
 
           {/* Treatment → location. Suburb pages are out of the main menu, so
               this is the contextual path into them from the service they are
-              most often searched alongside. */}
+              most often searched alongside. The suburbs named are the ones
+              whose own page is about this treatment (suburbsFor reads each
+              suburb's `links` in reverse), so the list differs from service to
+              service; a service no suburb points at keeps the plain line. */}
           <p className={`${s.areasNote} reveal`} style={{ transitionDelay: '.34s' }}>
-            Caring for {business.address.addressLocality} and the surrounding suburbs.{' '}
+            Caring for {business.address.addressLocality} and the surrounding suburbs
+            {localSuburbs.length > 0 && (
+              <>, including <SuburbLinks suburbs={localSuburbs} linkClassName={s.areasSuburb} /></>
+            )}
+            .{' '}
             <Link href="/areas-we-serve">See the areas we serve &rarr;</Link>
           </p>
         </div>

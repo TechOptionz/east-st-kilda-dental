@@ -3973,6 +3973,11 @@ button.topic-tag{font-family:var(--body);line-height:inherit;cursor:pointer;}
 
 .post-back{display:inline-flex;align-items:center;gap:6px;color:var(--sage-deep);font-weight:600;font-size:14px;text-decoration:none;margin-bottom:22px;}
 .post-back:hover{color:var(--clay-deep);}
+/* The areas line that closes a guide: the suburbs whose own page is about the
+   guide's subject. Same quiet treatment as the one on a service page. */
+.post-areas{margin:36px 0 0;padding-top:22px;border-top:1px solid var(--line-soft);font-size:15px;color:var(--ink-faint);}
+.post-areas a{color:var(--sage-deep);font-weight:600;}
+.post-areas a:hover{color:var(--clay-deep);}
 .post-head-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,.8fr);gap:36px;align-items:center;margin:0 0 32px;}
 .post-head-grid h1{margin-bottom:0;}
 .post-cat{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-faint);margin-bottom:10px;}

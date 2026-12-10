@@ -9,8 +9,10 @@ import JsonLd from '@/components/JsonLd'
 import BreadcrumbBar from '@/components/BreadcrumbBar'
 import { learnArticleTrail } from '@/components/Breadcrumb'
 import Photo from '@/components/Photo'
+import SuburbLinks from '@/components/SuburbLinks'
 import TopicView from '@/components/TopicView'
 import { getPopulatedTopic, populatedTopics } from '@/data/topics'
+import { suburbsFor } from '@/data/suburbs'
 import { practitionerPath } from '@/data/practitioners'
 import { withSocial } from '@/lib/seo'
 import { SCHEMA_ID, SITE_URL, business, clinicianId, clinicians, telHref } from '@/lib/business'
@@ -134,6 +136,7 @@ export default async function LearnEntryPage({ params }: Props) {
   if (!article) notFound()
 
   const url = `${SITE_URL}/learn/${slug}`
+  const localSuburbs = suburbsFor(`/learn/${slug}`)
 
   const hasFaq = Boolean(article.faq && article.faq.length > 0)
   const faqHeading = `${article.eyebrow} FAQs`
@@ -411,6 +414,17 @@ export default async function LearnEntryPage({ params }: Props) {
                     </details>
                   ))}
                 </div>
+              )}
+
+              {/* Guide → location. The suburbs whose own page is about this
+                  guide's subject (suburbsFor reads each suburb's `links` in
+                  reverse). A guide no suburb points at shows nothing. */}
+              {localSuburbs.length > 0 && (
+                <p className="post-areas">
+                  Caring for {business.address.addressLocality} and the surrounding suburbs, including{' '}
+                  <SuburbLinks suburbs={localSuburbs} />.{' '}
+                  <Link href="/areas-we-serve">See the areas we serve &rarr;</Link>
+                </p>
               )}
 
               {/* Bottom back link */}

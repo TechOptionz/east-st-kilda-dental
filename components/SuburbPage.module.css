@@ -47,6 +47,22 @@
   margin: 0 auto;
   text-align: center;
 }
+/* The line under About that names the suburbs nearby. Quieter than the body
+   it follows: it is a way onward, not part of what the section says. */
+.nearby {
+  max-width: 40em;
+  margin: 22px auto 0;
+  text-align: center;
+  font-size: 15px;
+  color: var(--ink-faint);
+}
+.nearby a {
+  color: var(--sage-deep);
+  font-weight: 600;
+}
+.nearby a:hover {
+  color: var(--clay-deep);
+}
 .alt {
   background: var(--paper);
 }

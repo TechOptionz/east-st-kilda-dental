@@ -9,7 +9,8 @@ import HealthFundLogos from '@/components/HealthFundLogos'
 import JsonLd from '@/components/JsonLd'
 import MapEmbed from '@/components/MapEmbed'
 import StickyCallBar from '@/components/StickyCallBar'
-import { requireSuburb, suburbPath, type SuburbData, type SuburbHeading } from '@/data/suburbs'
+import SuburbLinks from '@/components/SuburbLinks'
+import { nearbySuburbs, requireSuburb, suburbPath, type SuburbData, type SuburbHeading } from '@/data/suburbs'
 import { SCHEMA_ID, SITE_URL, business, fullAddress, telHref } from '@/lib/business'
 import { withSocial } from '@/lib/seo'
 import styles from './SuburbPage.module.css'
@@ -248,6 +249,12 @@ export default function SuburbPage({ slug }: { slug: string }) {
             <h2><Heading h={s.about.heading} /></h2>
           </div>
           <p className={`${styles.bodyLg} reveal`}>{s.about.body}</p>
+          {/* Suburb → suburb. The only links between suburb pages, and they
+              run both ways: nearbySuburbs is built from pairs, so every page
+              named here names this one back. */}
+          <p className={`${styles.nearby} reveal`}>
+            We also care for patients in nearby <SuburbLinks suburbs={nearbySuburbs(s.slug)} />.
+          </p>
         </div>
       </section>
 

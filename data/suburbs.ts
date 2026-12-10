@@ -78,11 +78,15 @@ export interface SuburbData {
   /** Four questions someone in this suburb actually asks. */
   faqs: [SuburbFaq, SuburbFaq, SuburbFaq, SuburbFaq]
   /**
-   * Treatment and first-visit pages this suburb's angle points at.
+   * The treatment pages, first-visit pages and Learn guides this suburb's
+   * angle points at — usually the subject of its Good to know section.
    *
-   * Currently held but not rendered: the "Where to next" link block was removed
-   * so the questions run straight into the enquiry form. Kept because it is the
-   * per-suburb half of the spec's internal-linking, and cheap to put back.
+   * Not rendered on the suburb page itself: the "Where to next" block was
+   * removed so the questions run straight into the enquiry form. It is read in
+   * reverse instead. suburbsFor() below turns it into the suburbs each service
+   * page and guide names in its areas line, so a link into a suburb page always
+   * comes from a page on that suburb's own topic. Add an href here and the
+   * page at that href links back, with nothing else to edit.
    */
   links: { label: string; href: string }[]
   /** Search title and description. Unique per page — never templated wholesale. */
@@ -138,6 +142,7 @@ export const suburbs: SuburbData[] = [
     links: [
       { label: 'Your first visit', href: '/new-patient-comprehensive-care-visit' },
       { label: 'Nervous patients', href: '/nervous-patients' },
+      { label: 'Back after years away', href: '/learn/havent-been-to-the-dentist-in-years' },
     ],
     meta: {
       title: 'Dentist in St Kilda | East St Kilda Dental',
@@ -185,6 +190,7 @@ export const suburbs: SuburbData[] = [
       { label: 'Check-ups and cleans', href: '/services/check-ups' },
       { label: 'Your first visit', href: '/new-patient-comprehensive-care-visit' },
       { label: 'Fees', href: '/fees' },
+      { label: 'How often to see the dentist', href: '/learn/how-often-should-you-see-the-dentist' },
     ],
     meta: {
       title: 'Dentist in St Kilda West | East St Kilda Dental',
@@ -236,6 +242,7 @@ export const suburbs: SuburbData[] = [
       { label: 'Check-ups and cleans', href: '/services/check-ups' },
       { label: 'Your first visit', href: '/new-patient-comprehensive-care-visit' },
       { label: 'Fees', href: '/fees' },
+      { label: 'Cleans and hygiene', href: '/services/cleans-and-hygiene' },
     ],
     meta: {
       title: 'Dentist in Balaclava | East St Kilda Dental',
@@ -386,6 +393,7 @@ export const suburbs: SuburbData[] = [
       { label: 'Check-ups and cleans', href: '/services/check-ups' },
       { label: 'Your first visit', href: '/new-patient-comprehensive-care-visit' },
       { label: 'Emergency dentist', href: '/emergency-dentist' },
+      { label: 'Why gums bleed', href: '/learn/bleeding-gums' },
     ],
     meta: {
       title: 'Dentist in Ripponlea | East St Kilda Dental',
@@ -488,6 +496,7 @@ export const suburbs: SuburbData[] = [
       { label: 'Check-ups and cleans', href: '/services/check-ups' },
       { label: 'Your first visit', href: '/new-patient-comprehensive-care-visit' },
       { label: 'Fees', href: '/fees' },
+      { label: 'Signs of teeth grinding', href: '/learn/signs-you-might-be-grinding-your-teeth' },
     ],
     meta: {
       title: 'Dentist in Caulfield North | East St Kilda Dental',
@@ -536,6 +545,7 @@ export const suburbs: SuburbData[] = [
     links: [
       { label: 'Your first visit', href: '/new-patient-comprehensive-care-visit' },
       { label: 'Nervous patients', href: '/nervous-patients' },
+      { label: 'Back after years away', href: '/learn/havent-been-to-the-dentist-in-years' },
     ],
     meta: {
       title: 'Dentist in Windsor | East St Kilda Dental',
@@ -636,6 +646,7 @@ export const suburbs: SuburbData[] = [
       { label: 'Crowns and bridges', href: '/services/crowns-and-bridges' },
       { label: 'Cosmetic dentistry', href: '/services/smile-design' },
       { label: 'Your first visit', href: '/new-patient-comprehensive-care-visit' },
+      { label: 'Veneers', href: '/services/veneers' },
     ],
     meta: {
       title: 'Dentist in Armadale | East St Kilda Dental',
@@ -734,6 +745,8 @@ export const suburbs: SuburbData[] = [
       { label: 'Children’s dentistry', href: '/services/childrens-dentistry' },
       { label: 'Emergency dentist', href: '/emergency-dentist' },
       { label: 'Your first visit', href: '/new-patient-comprehensive-care-visit' },
+      { label: 'Wisdom teeth', href: '/services/extractions-wisdom-teeth' },
+      { label: 'Invisalign or braces', href: '/learn/invisalign-vs-braces-which-is-right-for-you' },
     ],
     meta: {
       title: 'Dentist in Carnegie | East St Kilda Dental',
@@ -783,6 +796,7 @@ export const suburbs: SuburbData[] = [
       { label: 'Check-ups and cleans', href: '/services/check-ups' },
       { label: 'Your first visit', href: '/new-patient-comprehensive-care-visit' },
       { label: 'Emergency dentist', href: '/emergency-dentist' },
+      { label: 'Signs of teeth grinding', href: '/learn/signs-you-might-be-grinding-your-teeth' },
     ],
     meta: {
       title: 'Dentist in Gardenvale | East St Kilda Dental',
@@ -833,6 +847,7 @@ export const suburbs: SuburbData[] = [
       { label: 'Children’s dentistry', href: '/services/childrens-dentistry' },
       { label: 'Emergency dentist', href: '/emergency-dentist' },
       { label: 'Your first visit', href: '/new-patient-comprehensive-care-visit' },
+      { label: 'Mouthguards', href: '/services/mouthguards' },
     ],
     meta: {
       title: 'Dentist in Albert Park | East St Kilda Dental',
@@ -883,6 +898,7 @@ export const suburbs: SuburbData[] = [
       { label: 'Check-ups and cleans', href: '/services/check-ups' },
       { label: 'Your first visit', href: '/new-patient-comprehensive-care-visit' },
       { label: 'Fees', href: '/fees' },
+      { label: 'How often to see the dentist', href: '/learn/how-often-should-you-see-the-dentist' },
     ],
     meta: {
       title: 'Dentist in Middle Park | East St Kilda Dental',
@@ -934,6 +950,8 @@ export const suburbs: SuburbData[] = [
       { label: 'Your first visit', href: '/new-patient-comprehensive-care-visit' },
       { label: 'Check-ups and cleans', href: '/services/check-ups' },
       { label: 'Fees', href: '/fees' },
+      { label: 'Cleans and hygiene', href: '/services/cleans-and-hygiene' },
+      { label: 'Why gums bleed', href: '/learn/bleeding-gums' },
     ],
     meta: {
       title: 'Dentist in Port Melbourne | East St Kilda Dental',
@@ -983,6 +1001,7 @@ export const suburbs: SuburbData[] = [
       { label: 'Cosmetic dentistry', href: '/services/smile-design' },
       { label: 'Teeth whitening', href: '/services/teeth-whitening' },
       { label: 'Your first visit', href: '/new-patient-comprehensive-care-visit' },
+      { label: 'Veneers', href: '/services/veneers' },
     ],
     meta: {
       title: 'Dentist in South Yarra | East St Kilda Dental',
@@ -1032,6 +1051,8 @@ export const suburbs: SuburbData[] = [
       { label: 'Crowns and bridges', href: '/services/crowns-and-bridges' },
       { label: 'Check-ups and cleans', href: '/services/check-ups' },
       { label: 'Your first visit', href: '/new-patient-comprehensive-care-visit' },
+      { label: 'Dental implants', href: '/services/dental-implants' },
+      { label: 'Implants or a bridge', href: '/learn/dental-implants-vs-bridges-what-you-need-to-know' },
     ],
     meta: {
       title: 'Dentist in Toorak | East St Kilda Dental',
@@ -1075,6 +1096,7 @@ export const suburbs: SuburbData[] = [
       { label: 'Check-ups and cleans', href: '/services/check-ups' },
       { label: 'Children’s dentistry', href: '/services/childrens-dentistry' },
       { label: 'Your first visit', href: '/new-patient-comprehensive-care-visit' },
+      { label: 'How often to see the dentist', href: '/learn/how-often-should-you-see-the-dentist' },
     ],
     meta: {
       title: 'Dentist in Malvern | East St Kilda Dental',
@@ -1120,4 +1142,86 @@ export function otherSuburbs(slug: string, count = 5): SuburbData[] {
   if (start < 0) return suburbs.slice(0, count)
   const take = Math.min(count, suburbs.length - 1)
   return Array.from({ length: take }, (_, i) => suburbs[(start + 1 + i) % suburbs.length])
+}
+
+/**
+ * Which suburbs sit beside which, as undirected pairs.
+ *
+ * The array above runs roughly outward from the clinic, which is not an
+ * adjacency map, so the neighbours are written down here instead. Most pairs
+ * share a boundary; a few are one suburb apart on the same road or stretch of
+ * bay (Middle Park and Port Melbourne, Glen Huntly and Elsternwick), which is
+ * why the page says "nearby" rather than "neighbouring".
+ *
+ * Pairs rather than a list on each entry, so every link is returned: if
+ * Armadale names Toorak, Toorak names Armadale, and no page can be linked to
+ * without linking back. St Kilda East is absent for the same reason it is
+ * absent above — it is the home page.
+ */
+const NEARBY_PAIRS: [string, string][] = [
+  // The bay
+  ['st-kilda', 'st-kilda-west'],
+  ['st-kilda-west', 'middle-park'],
+  ['st-kilda-west', 'albert-park'],
+  ['middle-park', 'albert-park'],
+  ['albert-park', 'port-melbourne'],
+  ['middle-park', 'port-melbourne'],
+  // South of the clinic
+  ['st-kilda', 'balaclava'],
+  ['st-kilda', 'elwood'],
+  ['balaclava', 'elwood'],
+  ['balaclava', 'ripponlea'],
+  ['ripponlea', 'elwood'],
+  ['ripponlea', 'elsternwick'],
+  ['elwood', 'elsternwick'],
+  ['elwood', 'gardenvale'],
+  ['elsternwick', 'gardenvale'],
+  // East and south-east
+  ['elsternwick', 'caulfield'],
+  ['elsternwick', 'glen-huntly'],
+  ['caulfield', 'caulfield-north'],
+  ['caulfield', 'glen-huntly'],
+  ['caulfield', 'carnegie'],
+  ['glen-huntly', 'carnegie'],
+  ['caulfield-north', 'armadale'],
+  ['caulfield-north', 'malvern'],
+  // North of Dandenong Road
+  ['st-kilda', 'windsor'],
+  ['windsor', 'prahran'],
+  ['windsor', 'south-yarra'],
+  ['prahran', 'south-yarra'],
+  ['prahran', 'armadale'],
+  ['prahran', 'toorak'],
+  ['south-yarra', 'toorak'],
+  ['armadale', 'toorak'],
+  ['armadale', 'malvern'],
+  ['toorak', 'malvern'],
+]
+
+// A slug that is not in the array fails the build here, rather than quietly
+// dropping a link from two pages.
+NEARBY_PAIRS.flat().forEach(requireSuburb)
+
+/**
+ * The suburb pages near this one, in the order the array lists them.
+ *
+ * Rendered as the "nearby" line on each suburb page. Every suburb has at least
+ * two, and each one links back.
+ */
+export function nearbySuburbs(slug: string): SuburbData[] {
+  const near = new Set(
+    NEARBY_PAIRS.filter((pair) => pair.includes(slug)).map(([a, b]) => (a === slug ? b : a)),
+  )
+  return suburbs.filter((s) => near.has(s.slug))
+}
+
+/**
+ * The suburbs whose angle points at the page at `href` — `links`, read in
+ * reverse.
+ *
+ * This is what a service page or Learn guide names in its areas line, e.g.
+ * suburbsFor('/services/veneers') is Armadale and South Yarra.
+ */
+export function suburbsFor(href: string): SuburbData[] {
+  return suburbs.filter((s) => s.links.some((link) => link.href === href))
 }
