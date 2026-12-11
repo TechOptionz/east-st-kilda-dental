@@ -4,14 +4,15 @@ How patient-intent actions on eaststkildadental.com.au are measured, what is
 live in the code, and what still has to be done in Google Tag Manager, GA4 and
 the booking platform before the numbers can be trusted.
 
-Last updated 6 October 2026.
+Last updated 10 December 2026.
 
 ## Status
 
 | Part | State |
 | --- | --- |
 | Website events (this repo) | Done. Tested on desktop and mobile; see [Test evidence](#test-evidence). |
-| GTM container | **Not done.** The published container has no tags. Import file provided. |
+| GTM container | **One value from working.** The import file is published (container version 2) with all three tags, but the measurement ID is still the placeholder. See [Why nothing is recorded](#why-nothing-is-recorded-10-december-2026). |
+| Consent handling | Not required by the current privacy policy. See [Consent](#consent). |
 | GA4 key events, dimensions, settings | **Not done.** Needs GA4 admin access. Steps below. |
 | `appointment_booked` | **Blocked** on the booking platform (Centaur). See [Completed bookings](#completed-bookings-appointment_booked). |
 | Search Console and Business Profile checks | **Not done.** Needs account access. Steps below. |
@@ -19,7 +20,42 @@ Last updated 6 October 2026.
 
 The task is not complete until the last row is.
 
+## Why nothing is recorded (10 December 2026)
+
+The published container is correct in every respect but one: the variable
+**GA4 Measurement ID** still holds `G-XXXXXXXXXX`, the placeholder from the
+import file. Step 2 of the import was never done.
+
+Checked on the live site, as a visitor, on 10 December 2026. Every hit below
+left the browser for Google Analytics, addressed to a property that does not
+exist:
+
+| Action | Hit sent | Measurement ID on the hit |
+| --- | --- | --- |
+| Load `/dentist-elwood` | `page_view` | `G-XXXXXXXXXX` |
+| Click the header phone number | `phone_click`, `link_location=header` | `G-XXXXXXXXXX` |
+| Click the email address | `email_click`, `link_location=contact` | `G-XXXXXXXXXX` |
+| Click "Book your visit" | `booking_click`, `link_location=header` | `G-XXXXXXXXXX` |
+| Arrive on `/online-booking` (route change) | `page_view` | `G-XXXXXXXXXX` |
+| Click inside the booking widget | `booking_start`, `booking_method=widget` | `G-XXXXXXXXXX` |
+
+The `_ga` cookie is set on `.eaststkildadental.com.au`, alongside
+`_ga_XXXXXXXXXX` where the property's own cookie should be.
+
+So the site, the triggers, the tags and the parameters all work. The fix is in
+GTM and takes a minute:
+
+1. GTM → Variables → **GA4 Measurement ID** → replace `G-XXXXXXXXXX` with the
+   ID from GA4 → Admin → Data streams → the web stream (it starts `G-`).
+2. Preview, confirm the tags fire with the real ID, then **Submit → Publish**.
+
+No code change and no deploy are involved. Everything under
+[Setup still required](#setup-still-required) from step 2 onward still stands.
+
 ## What the audit found
+
+*Written 6 October 2026, before the container was imported. Point 1 has since
+changed: see the section above.*
 
 1. **The GTM container is empty.** The site loads `GTM-MQ9RNSZP` and nothing
    else: no GA4 snippet, no second tag. The published version of that
@@ -105,6 +141,9 @@ the whole dataLayer for them. None appear.
 
 ### 1. Import the GTM container
 
+**Done, apart from step 2 below.** The file was imported and published as
+container version 2; the measurement ID was left as the placeholder.
+
 `docs/gtm-container-import.json` contains one Google tag, one page-view tag
 for client-side navigation, one event tag covering every event above, and the
 variables they need.
@@ -115,8 +154,8 @@ variables they need.
    the ID from GA4 → Admin → Data streams.
 3. Preview against the live site, run the tests in step 6, then Publish.
 
-The file was written by hand to GTM's export format and has **not** been run
-through GTM's importer. If it is rejected, the equivalent manual setup is:
+The file was written by hand to GTM's export format. GTM's importer accepted
+it as written. For reference, the equivalent manual setup is:
 
 - Trigger *Initialization*, condition `site_env` equals `production` → tag
   *Google tag* with the measurement ID.
@@ -147,14 +186,20 @@ after it is first received; it can be added as a key event before that with
 
 | Mark as key event | Leave as ordinary events |
 | --- | --- |
-| `form_submit` | `phone_click` |
-| `appointment_booked` (once it exists) | `booking_click` |
-| | `booking_start` |
-| | `email_click` |
-| | `external_booking_click` |
+| `form_submit` | `booking_click` |
+| `phone_click` | `email_click` |
+| `booking_start` | `external_booking_click` |
+| `appointment_booked` (once it exists) | |
 
-This keeps "Key events" in every standard report meaning confirmed enquiries
-and bookings only. The secondary actions are reported as event counts.
+Decided 10 December 2026. Most patients ring rather than fill in a form, and
+a completed booking cannot be seen from this site, so a phone tap and a
+booking start are the strongest signals available for those two routes.
+
+Read the total with that in mind: `form_submit` is a confirmed enquiry, while
+`phone_click` and `booking_start` are intent. A tap on the number is not a
+call that connected, and a booking start is not a booking. Report the three
+separately rather than as one "conversions" figure, and move `booking_start`
+back to an ordinary event if `appointment_booked` ever arrives.
 
 ### 4. GA4: settings that would otherwise double-count
 
@@ -168,6 +213,33 @@ Admin → Data streams → the web stream → Enhanced measurement → gear icon
 Same stream → Configure tag settings → List unwanted referrals → add
 `centaurportal.com`, so a patient returning from the booking system is not
 re-attributed to it.
+
+### Consent
+
+No consent banner or consent mode is needed for what is set up here.
+
+- **The privacy policy does not promise one.** Section 7 says the site "may
+  collect anonymised analytics data (e.g. page views, referrer information)
+  via third-party tools" and that "we do not use tracking cookies for
+  advertising purposes". GA4 as configured is within that: page views and the
+  events above, nothing a patient typed, no advertising features.
+- **Australian privacy law does not require cookie consent** for analytics of
+  this kind. This is a reading of the policy and the general position, not
+  legal advice; the practice's privacy contact should confirm it.
+
+Two things keep the setup inside the policy's wording, and both are settings
+rather than tags:
+
+- GA4 → Admin → Data collection: leave **Google signals** off, and leave ads
+  personalisation off. Either one turns analytics data into advertising data.
+- Do not add Google Ads remarketing or any advertising pixel to the container
+  without changing section 7 first. A Google Ads *conversion* tag is the same
+  question and needs the same decision.
+
+One wording point for whoever owns the policy: GA4 sets a first-party cookie
+(`_ga`) holding a random visitor ID. That is pseudonymous rather than
+anonymous, and section 7 does not mention cookies being set at all. Naming
+Google Analytics and its cookie there would make the policy match the site.
 
 ### 5. Search Console and Business Profile
 
@@ -190,6 +262,10 @@ action in [Test evidence](#test-evidence) on a desktop browser and a phone,
 and confirm for each: the tag fired once, the event name and parameters
 arrived in DebugView, and no second event with a similar name appeared.
 Screenshots of both panes per event are the evidence the brief asks for.
+
+The minimum before publishing: GA4 Realtime shows a test `page_view`, a
+`phone_click` and a `booking_start`, and the browser holds a `_ga` cookie
+plus one named `_ga_` followed by the measurement ID without its `G-`.
 
 ## Completed bookings (`appointment_booked`)
 
