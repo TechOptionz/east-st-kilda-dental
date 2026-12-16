@@ -168,27 +168,43 @@ export const areasServed = [
 ] as const
 
 /**
+ * The practice's public profiles that the footer links to, as icons.
+ *
+ * `google` is the Business Profile by its customer ID (CID), which names the
+ * one listing outright — a Maps search can resolve to somewhere else.
+ */
+export const SOCIAL_LINKS = {
+  google: 'https://maps.google.com/?cid=2069137169460990995',
+  facebook: 'https://www.facebook.com/eaststkildadental/',
+  instagram: 'https://www.instagram.com/eaststkildadental/',
+} as const
+
+/**
  * External profiles, published as `sameAs` in the structured data.
  *
  * These are what let a search or AI engine tie the website, the Google Business
  * Profile and the social accounts together into one entity. Only add a URL here
  * once it has been opened and confirmed to resolve to a live profile whose
- * name, address and phone match this file exactly — an unverified or redirecting
- * URL weakens the entity rather than strengthening it.
+ * name, address and phone match this file — an unverified or redirecting URL
+ * weakens the entity rather than strengthening it.
  *
- * TODO Add, once the practice supplies and someone has opened each one:
- *   - Facebook page URL
- *   - Instagram profile URL
- *   - HealthEngine listing URL
- * Placeholders are deliberately not shipped as dummy strings.
+ * Every entry below was opened and checked on 16 December 2026.
  */
 export const socialProfiles: string[] = [
-  // The practice's exact Google Maps listing (place ID and pin included), not
-  // a search URL or a maps.app.goo.gl short link: a search can resolve to a
-  // different result and a short link answers with a redirect, while this
-  // names the one listing outright.
-  'https://www.google.com/maps/place/East+St+Kilda+Dental/@-37.8606393,145.0101836,17z/data=!3m1!4b1!4m6!3m5!1s0x6ad669cc1b29e941:0x1cb70d4af9479413!8m2!3d-37.8606393!4d145.0101836!16s%2Fg%2F11b6j6cwpt',
+  SOCIAL_LINKS.google,
+  'https://www.healthdirect.gov.au/australian-health-services/healthcare-service/st-kilda-east-3183-vic/east-st-kilda-dental-clinic/dentists/ff8ab8da-a27d-ae43-8d1f-c561b8614d4b',
+  'https://healthengine.com.au/dentist/vic/st-kilda-east/east-st-kilda-dental/s35712',
+  'https://www.hotdoc.com.au/medical-centres/st-kilda-east-VIC-3183/east-st-kilda-dental/doctors',
+  SOCIAL_LINKS.facebook,
+  SOCIAL_LINKS.instagram,
 ]
+
+/**
+ * Google's "write a review" form for the practice. Reached through the short
+ * link /review (app/review/route.ts), which is what gets printed and texted, so
+ * the destination can change here without reprinting anything.
+ */
+export const GOOGLE_WRITE_REVIEW_URL = 'https://g.page/r/CROUR_lKDbccEBM/review'
 
 /**
  * Named clinicians, in the order they appear on the home page.

@@ -1,6 +1,10 @@
 import type { Metadata } from 'next'
+import BreadcrumbBar from '@/components/BreadcrumbBar'
+import { pageTrail } from '@/components/Breadcrumb'
+import JsonLd from '@/components/JsonLd'
 import { withSocial } from '@/lib/seo'
 import { business, emailHref, fullAddress, SITE_URL, telHref } from '@/lib/business'
+import { breadcrumbId, pageSchema } from '@/lib/schema'
 
 export const metadata: Metadata = withSocial({
   title: 'Terms & Conditions | East St Kilda Dental',
@@ -11,6 +15,9 @@ export const metadata: Metadata = withSocial({
 export default function TermsPage() {
   return (
     <main>
+      <JsonLd data={pageSchema(metadata, '/terms')} />
+      <BreadcrumbBar trail={pageTrail('Terms & Conditions')} id={breadcrumbId('/terms')} />
+
       <section className="page-hero section" style={{ background: 'var(--surface-teal)', paddingBottom: '32px' }}>
         <div className="container">
           <div className="page-hero-inner" style={{ maxWidth: '760px' }}>

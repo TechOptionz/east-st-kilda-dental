@@ -1,0 +1,41 @@
+# A basic uptime check: the pages that bring in patients, every 15 minutes.
+#
+# A failed run emails whoever last changed the schedule below, if their GitHub
+# notifications are on. Two limits to know about: GitHub may start a scheduled
+# run late when it is busy, and it switches schedules off after 60 days without
+# a commit to the repository. Use a dedicated monitor for anything stricter.
+name: Uptime
+
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check the live site
+        run: |
+          failed=0
+          # url, expected status, text the page must contain
+          check() {
+            for attempt in 1 2 3; do
+              status=$(curl -s -o body.txt -w '%{http_code}' --max-time 20 "https://eaststkildadental.com.au$1" || true)
+              if [ "$status" = "$2" ] && { [ -z "$3" ] || grep -qF -- "$3" body.txt; }; then echo "OK   $1 ($status)"; return; fi
+              sleep 20
+            done
+            echo "::error::$1 answered $status, expected $2 containing \"$3\""
+            failed=1
+          }
+          check / 200 '(03) 9527 3678'
+          check /online-booking 200 'Book an appointment'
+          check /contact 200 '(03) 9527 3678'
+          check /emergency-dentist 200 '(03) 9527 3678'
+          check /sitemap.xml 200 '<loc>'
+          # The enquiry form's endpoint only takes POST, so 405 means it is running.
+          check /api/contact 405 ''
+          exit $failed

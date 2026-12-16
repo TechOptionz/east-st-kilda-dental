@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import {
   SCHEMA_ID,
   SITE_URL,
@@ -82,3 +83,67 @@ export const faqPageNode = (id: string, faq: { q: string; a: string }[]) => ({
     acceptedAnswer: { '@type': 'Answer', text: a },
   })),
 })
+
+/** The page types a WebPage node may take. All are WebPage or a subtype of it. */
+type PageType = 'WebPage' | 'AboutPage' | 'ContactPage' | 'CollectionPage'
+
+/**
+ * The JSON-LD graph for a fixed page: what kind of page it is, tied to the
+ * website, the practice and its own breadcrumb, plus its FAQ if it shows one.
+ *
+ * The name, description and URL are read from the page's own metadata, so the
+ * markup cannot drift from the title and canonical in its <head>.
+ *
+ *   faq         — the array that renders the visible accordion, never a second
+ *                 copy: Google only accepts questions a reader can see.
+ *   mainEntity  — what the page is chiefly about, by @id. A page with an FAQ
+ *                 and no mainEntity of its own gets the FAQ.
+ *   nodes       — any further nodes the page declares.
+ *
+ * The BreadcrumbList is not built here. <BreadcrumbBar id={breadcrumbId(path)}>
+ * emits it from the trail it renders, and the WebPage points at it by @id.
+ */
+export function pageSchema(
+  metadata: Metadata,
+  path: string,
+  {
+    type = 'WebPage',
+    faq,
+    mainEntity,
+    nodes = [],
+  }: {
+    type?: PageType
+    faq?: { q: string; a: string }[]
+    mainEntity?: string
+    nodes?: Record<string, unknown>[]
+  } = {},
+) {
+  const url = `${SITE_URL}${path}`
+  const { title } = metadata
+  const name = title && typeof title === 'object' && 'absolute' in title ? title.absolute : title
+  const faqId = `${url}#faq`
+  const main = mainEntity ?? (faq ? faqId : undefined)
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': type,
+        '@id': `${url}#webpage`,
+        url,
+        name,
+        description: metadata.description,
+        isPartOf: { '@id': SCHEMA_ID.website },
+        about: { '@id': SCHEMA_ID.practice },
+        ...(main ? { mainEntity: { '@id': main } } : {}),
+        breadcrumb: { '@id': breadcrumbId(path) },
+        inLanguage: 'en-AU',
+      },
+      ...nodes,
+      ...(faq ? [faqPageNode(faqId, faq)] : []),
+    ],
+  }
+}
+
+/** The @id of a page's BreadcrumbList, shared by the WebPage node and <BreadcrumbBar>. */
+export const breadcrumbId = (path: string) => `${SITE_URL}${path}#breadcrumb`

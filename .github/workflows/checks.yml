@@ -1,0 +1,32 @@
+# Builds the site and crawls it for broken links, invalid structured data and
+# broken redirects. See scripts/check-site.mjs for the full list.
+#
+# Vercel deploys a push by itself and does not wait for this, so a failure here
+# is an alert, not a gate. On a pull request it shows before anything is merged.
+name: Site checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Start the site and check it
+        run: |
+          npm start &
+          timeout 60 sh -c 'until curl -sf -o /dev/null http://localhost:3000; do sleep 1; done'
+          npm run check:site

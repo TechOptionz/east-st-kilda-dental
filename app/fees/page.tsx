@@ -1,9 +1,13 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import BreadcrumbBar from '@/components/BreadcrumbBar'
+import { pageTrail } from '@/components/Breadcrumb'
+import JsonLd from '@/components/JsonLd'
 import GetInTouch from '@/components/GetInTouch'
 import HealthFundLogos from '@/components/HealthFundLogos'
 import { withSocial } from '@/lib/seo'
 import { business, SITE_URL, telHref } from '@/lib/business'
+import { breadcrumbId, pageSchema } from '@/lib/schema'
 
 export const metadata: Metadata = withSocial({
   title: 'Dental Fees & Costs | East St Kilda Dental — No Surprises',
@@ -53,6 +57,9 @@ const faq = [
 export default function FeesPage() {
   return (
     <main>
+      <JsonLd data={pageSchema(metadata, '/fees', { faq })} />
+      <BreadcrumbBar trail={pageTrail('Fees')} id={breadcrumbId('/fees')} />
+
       {/* ── HERO (centred, no image) ──────────────────────── */}
       <section className="hero-v2">
         <div className="container reveal" style={{ textAlign: 'center', maxWidth: '760px', marginLeft: 'auto', marginRight: 'auto' }}>

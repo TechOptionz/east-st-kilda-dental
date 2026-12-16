@@ -1166,11 +1166,12 @@ const NEARBY_PAIRS: [string, string][] = [
   ['middle-park', 'albert-park'],
   ['albert-park', 'port-melbourne'],
   ['middle-park', 'port-melbourne'],
+  ['st-kilda-west', 'port-melbourne'],
   // South of the clinic
   ['st-kilda', 'balaclava'],
   ['st-kilda', 'elwood'],
-  ['balaclava', 'elwood'],
   ['balaclava', 'ripponlea'],
+  ['balaclava', 'caulfield-north'],
   ['ripponlea', 'elwood'],
   ['ripponlea', 'elsternwick'],
   ['elwood', 'elsternwick'],
@@ -1178,11 +1179,12 @@ const NEARBY_PAIRS: [string, string][] = [
   ['elsternwick', 'gardenvale'],
   // East and south-east
   ['elsternwick', 'caulfield'],
-  ['elsternwick', 'glen-huntly'],
+  ['gardenvale', 'glen-huntly'],
   ['caulfield', 'caulfield-north'],
   ['caulfield', 'glen-huntly'],
   ['caulfield', 'carnegie'],
   ['glen-huntly', 'carnegie'],
+  ['carnegie', 'malvern'],
   ['caulfield-north', 'armadale'],
   ['caulfield-north', 'malvern'],
   // North of Dandenong Road
@@ -1205,8 +1207,8 @@ NEARBY_PAIRS.flat().forEach(requireSuburb)
 /**
  * The suburb pages near this one, in the order the array lists them.
  *
- * Rendered as the "nearby" line on each suburb page. Every suburb has at least
- * two, and each one links back.
+ * Rendered as the "Nearby suburbs" block on each suburb page. Every suburb has
+ * three or four, and each one links back.
  */
 export function nearbySuburbs(slug: string): SuburbData[] {
   const near = new Set(

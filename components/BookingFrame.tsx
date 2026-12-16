@@ -4,8 +4,11 @@ import { useEffect, useRef, useState } from 'react'
 import { track, trackBookingStart } from '@/lib/analytics'
 import { BOOKING_URL, business, telHref } from '@/lib/business'
 
-/** Open the widget regardless if its load event has not arrived by now. */
-const REVEAL_TIMEOUT_MS = 12000
+/** How long after its load event the widget is given to stop moving. */
+const SETTLE_MS = 2000
+
+/** Show the widget regardless if its load event has not arrived by now. */
+const REVEAL_TIMEOUT_MS = 20000
 
 /**
  * The embedded booking system on /online-booking and the new-patient page.
@@ -27,14 +30,22 @@ const REVEAL_TIMEOUT_MS = 12000
  *      critical path or holds up the window's load event.
  *
  *   2. Once the page has hydrated and the stage is near the viewport, the
- *      iframe is given its src. It loads inside a zero-height clip: full size
- *      as far as the widget can tell, but with no visible area, so the moves it
- *      makes while building are neither seen nor counted.
+ *      iframe is given its src. It loads inside a clip one pixel high, behind
+ *      the placeholder: full size as far as the widget can tell, but with next
+ *      to no visible area, so the moves it makes while building are not seen
+ *      and count for next to nothing.
  *
- *   3. When the frame reports loaded, the clip opens and the placeholder goes.
- *      The widget's shifts all land before its load event (measured: ~600 ms
- *      before), so what appears is the finished form. The stage is the same
- *      height throughout, so the swap moves nothing on our side either.
+ *      The one pixel matters. With none at all the browser does not draw a
+ *      cross-origin frame, so the widget did its building, and its moving,
+ *      after it was revealed.
+ *
+ *   3. Two seconds after the frame reports loaded, the clip opens and the
+ *      placeholder goes. The wait is for the same two moves, which come after
+ *      the load event: 0.03 to 2.2 s after it over 14 loads, from a fast
+ *      desktop to slow 4G (December 2026). The slowest can still miss the cut,
+ *      but only with its second move, and one alone is under the 0.1 limit.
+ *      The stage is the same height throughout, so the swap moves nothing on
+ *      our side either.
  *
  * MEASURING
  *
@@ -64,7 +75,9 @@ export default function BookingFrame() {
   const frameRef = useRef<HTMLIFrameElement>(null)
   /** The iframe has been given its src. */
   const [requested, setRequested] = useState(false)
-  /** The widget has finished loading and is on show. */
+  /** The widget has reported loaded, but may still be moving. */
+  const [loaded, setLoaded] = useState(false)
+  /** The widget has settled and is on show. */
   const [ready, setReady] = useState(false)
 
   // Step 2: ask for the widget once the stage is within reach of the viewport.
@@ -89,13 +102,13 @@ export default function BookingFrame() {
     return () => observer.disconnect()
   }, [])
 
-  // Step 3's safety net: a frame that never reports loaded still gets shown,
-  // so nobody is left looking at the placeholder.
+  // Step 3, and its safety net: a frame that never reports loaded still gets
+  // shown, so nobody is left looking at the placeholder.
   useEffect(() => {
-    if (!requested || ready) return
-    const timer = window.setTimeout(() => setReady(true), REVEAL_TIMEOUT_MS)
+    if (!requested) return
+    const timer = window.setTimeout(() => setReady(true), loaded ? SETTLE_MS : REVEAL_TIMEOUT_MS)
     return () => window.clearTimeout(timer)
-  }, [requested, ready])
+  }, [requested, loaded])
 
   useEffect(() => {
     const stage = stageRef.current
@@ -172,7 +185,7 @@ export default function BookingFrame() {
             className="embed-frame"
             src={BOOKING_URL}
             title="Book an appointment at East St Kilda Dental"
-            onLoad={() => setReady(true)}
+            onLoad={() => setLoaded(true)}
           />
         )}
       </div>

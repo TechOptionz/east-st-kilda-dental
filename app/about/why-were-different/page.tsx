@@ -1,9 +1,13 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import BreadcrumbBar from '@/components/BreadcrumbBar'
+import { aboutChildTrail } from '@/components/Breadcrumb'
+import JsonLd from '@/components/JsonLd'
 import GetInTouch from '@/components/GetInTouch'
 import Photo from '@/components/Photo'
 import { withSocial } from '@/lib/seo'
 import { business, SITE_URL, telHref } from '@/lib/business'
+import { breadcrumbId, pageSchema } from '@/lib/schema'
 
 export const metadata: Metadata = withSocial({
   title: 'Why We\'re Different | East St Kilda Dental',
@@ -50,6 +54,9 @@ const reasons = [
 export default function AboutDifferentPage() {
   return (
     <main>
+      <JsonLd data={pageSchema(metadata, '/about/why-were-different', { type: 'AboutPage' })} />
+      <BreadcrumbBar trail={aboutChildTrail("Why We're Different")} id={breadcrumbId('/about/why-were-different')} />
+
       {/* ── HERO ─────────────────────────────────────────── */}
       <section className="hero-v2">
         <div className="container hero-v2-grid">

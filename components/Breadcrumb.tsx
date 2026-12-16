@@ -46,6 +46,12 @@ export const learnArticleTrail = (name: string, topic?: { slug: string; label: s
 export const ABOUT_SECTION = { name: 'About', href: '/about' }
 export const TEAM_SECTION = { name: 'Our Team', href: '/about/our-team' }
 
+/** Home → About → this page. */
+export const aboutChildTrail = (name: string): Crumb[] => [HOME, ABOUT_SECTION, { name }]
+
+/** Home → this page, for a fixed page that sits directly under the home page. */
+export const pageTrail = (name: string): Crumb[] => [HOME, { name }]
+
 /** Home → About → Our Team → this practitioner. Pass their full name. */
 export const practitionerTrail = (name: string): Crumb[] => [HOME, ABOUT_SECTION, TEAM_SECTION, { name }]
 

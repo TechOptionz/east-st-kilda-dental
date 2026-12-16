@@ -1,9 +1,13 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import BreadcrumbBar from '@/components/BreadcrumbBar'
+import { pageTrail } from '@/components/Breadcrumb'
+import JsonLd from '@/components/JsonLd'
 import GetInTouch from '@/components/GetInTouch'
 import Photo from '@/components/Photo'
 import { withSocial } from '@/lib/seo'
 import { business, SITE_URL, telHref } from '@/lib/business'
+import { breadcrumbId, pageSchema } from '@/lib/schema'
 
 export const metadata: Metadata = withSocial({
   title: 'Using Your Super for Dental Treatment | East St Kilda Dental',
@@ -59,6 +63,9 @@ const faq = [
 export default function SuperPage() {
   return (
     <main>
+      <JsonLd data={pageSchema(metadata, '/using-your-super', { faq })} />
+      <BreadcrumbBar trail={pageTrail('Using Your Super')} id={breadcrumbId('/using-your-super')} />
+
       {/* ── HERO ─────────────────────────────────────────── */}
       <section className="hero-v2">
         <div className="container hero-v2-grid">

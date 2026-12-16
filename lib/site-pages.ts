@@ -14,6 +14,7 @@ import { business, comprehensiveCareVisit, fullAddress } from '@/lib/business'
  *   /services/check-up-clean  — redirects to /services/check-ups
  *   /areas/<slug>          — redirect to /dentist-<slug>
  *   /api/*                 — the contact endpoint, not content
+ *   /review                — a noindex short link to the Google review form
  *   /robots.txt, /sitemap.xml, /llms.txt — not content
  *
  * The rule behind that list: a redirect source never belongs in a sitemap.

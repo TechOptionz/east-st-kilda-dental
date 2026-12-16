@@ -1,10 +1,14 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import BreadcrumbBar from '@/components/BreadcrumbBar'
+import { pageTrail } from '@/components/Breadcrumb'
+import JsonLd from '@/components/JsonLd'
 import CardMore from '@/components/CardMore'
 import GetInTouch from '@/components/GetInTouch'
 import Photo from '@/components/Photo'
 import { withSocial } from '@/lib/seo'
 import { business, SITE_URL, telHref } from '@/lib/business'
+import { breadcrumbId, pageSchema } from '@/lib/schema'
 
 export const metadata: Metadata = withSocial({
   title: 'All Dental Services | East St Kilda Dental',
@@ -49,6 +53,22 @@ const implants = [
   { h4: 'Bone Grafting',        p: 'A strong base for implants',        href: '/services/bone-grafting' },
 ]
 
+const SERVICE_LIST_ID = `${SITE_URL}/services#list`
+
+// The treatments on this page as an ItemList, built from the arrays the grids
+// render, so a card added above enters the markup with no extra edit.
+const serviceList = {
+  '@type': 'ItemList',
+  '@id': SERVICE_LIST_ID,
+  name: 'Dental services',
+  itemListElement: [...general, ...restorative, ...cosmetic, ...orthodontics, ...implants].map((item, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    url: `${SITE_URL}${item.href}`,
+    name: item.h4,
+  })),
+}
+
 function ServiceGrid({ items }: { items: { h4: string; p: string; href: string }[] }) {
   return (
     <div className="svc-grid">
@@ -66,6 +86,13 @@ function ServiceGrid({ items }: { items: { h4: string; p: string; href: string }
 export default function ServicesPage() {
   return (
     <main>
+      <JsonLd data={pageSchema(metadata, '/services', {
+        type: 'CollectionPage',
+        mainEntity: SERVICE_LIST_ID,
+        nodes: [serviceList],
+      })} />
+      <BreadcrumbBar trail={pageTrail('Services')} id={breadcrumbId('/services')} />
+
 
       {/* ── HERO ──────────────────────────────────────────── */}
       <section className="hero-v2">

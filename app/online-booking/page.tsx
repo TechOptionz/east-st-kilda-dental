@@ -1,11 +1,15 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import BreadcrumbBar from '@/components/BreadcrumbBar'
+import { pageTrail } from '@/components/Breadcrumb'
+import JsonLd from '@/components/JsonLd'
 import BookingFrame from '@/components/BookingFrame'
 import CallbackForm from '@/components/CallbackForm'
 import GetInTouch from '@/components/GetInTouch'
 import MapEmbed from '@/components/MapEmbed'
 import { withSocial } from '@/lib/seo'
 import { BOOKING_URL, business, fullAddress, SITE_URL, telHref } from '@/lib/business'
+import { breadcrumbId, pageSchema } from '@/lib/schema'
 
 export const metadata: Metadata = withSocial({
   title: 'Book an Appointment | East St Kilda Dental',
@@ -14,9 +18,31 @@ export const metadata: Metadata = withSocial({
   alternates: { canonical: `${SITE_URL}/online-booking` },
 })
 
+/** One source for the visible accordion and the FAQPage schema. */
+const faq = [
+  {
+    q: 'What does my first visit cost?',
+    a: "Your first visit is the New Patient Comprehensive Care Visit, one flat price with everything included. We can process eligible health-fund claims on the spot through HICAPS. Your rebate and out-of-pocket cost depend on your fund, policy and level of cover. If you need further treatment, you'll get a written estimate before anything goes ahead.",
+  },
+  {
+    q: "I'm nervous about booking. Can I note that?",
+    a: "Please do. When you book or call, just say you're anxious or it's been a while, and we'll set aside extra time and take it gently.",
+  },
+  {
+    q: 'Do you have emergency appointments?',
+    a: "Yes. If you're in pain or have had an accident, call us and we'll do our best to see you quickly, often the same day.",
+  },
+  {
+    q: "I can't see a time that suits. What now?",
+    a: "Call us or request a callback above. We can often find a time that isn't shown online, including Saturdays.",
+  },
+]
+
 export default function BookingPage() {
   return (
     <main>
+      <JsonLd data={pageSchema(metadata, '/online-booking', { faq })} />
+      <BreadcrumbBar trail={pageTrail('Book Online')} id={breadcrumbId('/online-booking')} />
 
       {/* ── BOOK ONLINE ──────────────────────────────────────
           The heading carries no .reveal, on purpose. The h1 is this page's LCP
@@ -86,22 +112,12 @@ export default function BookingPage() {
             <h2>A few quick answers</h2>
           </div>
           <div className="faq reveal">
-            <details open>
-              <summary>What does my first visit cost?</summary>
-              <p>Your first visit is the New Patient Comprehensive Care Visit, one flat price with everything included. We can process eligible health-fund claims on the spot through HICAPS. Your rebate and out-of-pocket cost depend on your fund, policy and level of cover. If you need further treatment, you&apos;ll get a written estimate before anything goes ahead.</p>
-            </details>
-            <details>
-              <summary>I&apos;m nervous about booking. Can I note that?</summary>
-              <p>Please do. When you book or call, just say you&apos;re anxious or it&apos;s been a while, and we&apos;ll set aside extra time and take it gently.</p>
-            </details>
-            <details>
-              <summary>Do you have emergency appointments?</summary>
-              <p>Yes. If you&apos;re in pain or have had an accident, call us and we&apos;ll do our best to see you quickly, often the same day.</p>
-            </details>
-            <details>
-              <summary>I can&apos;t see a time that suits. What now?</summary>
-              <p>Call us or request a callback above. We can often find a time that isn&apos;t shown online, including Saturdays.</p>
-            </details>
+            {faq.map((item, i) => (
+              <details key={item.q} open={i === 0}>
+                <summary>{item.q}</summary>
+                <p>{item.a}</p>
+              </details>
+            ))}
           </div>
         </div>
       </section>

@@ -1,10 +1,14 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import BreadcrumbBar from '@/components/BreadcrumbBar'
+import { pageTrail } from '@/components/Breadcrumb'
+import JsonLd from '@/components/JsonLd'
 import CardMore from '@/components/CardMore'
 import GetInTouch from '@/components/GetInTouch'
 import Photo from '@/components/Photo'
 import { withSocial } from '@/lib/seo'
-import { business, SITE_URL, telHref } from '@/lib/business'
+import { business, SCHEMA_ID, SITE_URL, telHref } from '@/lib/business'
+import { breadcrumbId, pageSchema, practiceNode } from '@/lib/schema'
 
 export const metadata: Metadata = withSocial({
   title: 'About Us | East St Kilda Dental — Gentle Care Since 1980',
@@ -24,6 +28,13 @@ const explore = [
 export default function AboutPage() {
   return (
     <main>
+      <JsonLd data={pageSchema(metadata, '/about', {
+        type: 'AboutPage',
+        mainEntity: SCHEMA_ID.practice,
+        nodes: [practiceNode()],
+      })} />
+      <BreadcrumbBar trail={pageTrail('About')} id={breadcrumbId('/about')} />
+
       {/* ── HERO ─────────────────────────────────────────── */}
       <section className="hero-v2">
         <div className="container hero-v2-grid">

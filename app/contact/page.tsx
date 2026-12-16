@@ -1,12 +1,32 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
+import BreadcrumbBar from '@/components/BreadcrumbBar'
+import { pageTrail } from '@/components/Breadcrumb'
+import JsonLd from '@/components/JsonLd'
 import CallbackForm from '@/components/CallbackForm'
 import Photo from '@/components/Photo'
 import MapEmbed from '@/components/MapEmbed'
-import { business, localityLine, streetAddress, telHref } from '@/lib/business'
+import { withSocial } from '@/lib/seo'
+import { business, fullAddress, localityLine, SCHEMA_ID, SITE_URL, streetAddress, telHref } from '@/lib/business'
+import { breadcrumbId, pageSchema, practiceNode } from '@/lib/schema'
+
+export const metadata: Metadata = withSocial({
+  title: 'Contact Us | East St Kilda Dental',
+  description:
+    `Call ${business.telephoneDisplay}, book online, or leave your details and we'll call you back. Find ${business.name} at ${fullAddress}.`,
+  alternates: { canonical: `${SITE_URL}/contact` },
+})
 
 export default function ContactPage() {
   return (
     <main>
+      <JsonLd data={pageSchema(metadata, '/contact', {
+        type: 'ContactPage',
+        mainEntity: SCHEMA_ID.practice,
+        nodes: [practiceNode()],
+      })} />
+      <BreadcrumbBar trail={pageTrail('Contact')} id={breadcrumbId('/contact')} />
+
       {/* ── HERO ─────────────────────────────────────────── */}
       <section className="hero-v2">
         <div className="container hero-v2-grid">

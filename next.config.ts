@@ -102,6 +102,13 @@ const LEGACY_PATHS: Record<string, string> = {
   // WordPress's own site-wide RSS feeds. The posts they carried live in /learn.
   '/feed': '/learn',
   '/comments/feed': '/learn',
+  // The services page's feed goes to /learn with the rest, not to /services: it
+  // listed posts, and Search Console still reports it.
+  '/home/services/feed': '/learn',
+  // The old site's author archive, for the account that wrote its posts.
+  '/author/dexter': '/about/our-team',
+  // The Dental4Windows booking path, from when bookings ran on this domain.
+  '/d4w/org-1240/search': '/online-booking',
   '/gentle-dentistry': '/nervous-patients',
   '/info-centre': '/learn',
   '/terms-conditions': '/terms',
@@ -126,10 +133,10 @@ const LEGACY_PATHS: Record<string, string> = {
  * and linked it from the page's <head>, so crawlers found and indexed them —
  * /home/services/feed/, /category/working-with-your-dentist/feed/ and the rest
  * show up in Ahrefs' 403 report from the old host. Each one goes to wherever
- * its page went, in one hop.
+ * its page went, in one hop, unless LEGACY_PATHS names that feed itself.
  */
 const LEGACY_FEEDS: [source: string, destination: string][] = Object.entries(LEGACY_PATHS)
-  .filter(([source]) => !source.endsWith('/feed') && !source.includes('%20'))
+  .filter(([source]) => !source.endsWith('/feed') && !source.includes('%20') && !(`${source}/feed` in LEGACY_PATHS))
   .map(([source, destination]) => [`${source}/feed`, destination])
 
 /**
@@ -138,8 +145,8 @@ const LEGACY_FEEDS: [source: string, destination: string][] = Object.entries(LEG
  * /areas/<slug> pages — a second, generated copy of each suburb page that
  * competed with /dentist-<slug> for the same searches.
  *
- * `npm run check:redirects` reads this list back out of the build and tests
- * every entry against the running site.
+ * `npm run check:site` reads this list back out of the build and tests every
+ * entry against the running site.
  */
 const LEGACY_REDIRECTS: [source: string, destination: string][] = [
   ...Object.entries(LEGACY_PATHS),
