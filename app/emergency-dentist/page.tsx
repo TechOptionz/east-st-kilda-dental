@@ -8,14 +8,15 @@ import Ico, { type IconName } from '@/components/LineIcon'
 import JsonLd from '@/components/JsonLd'
 import Photo from '@/components/Photo'
 import StickyCallBar from '@/components/StickyCallBar'
+import SuburbBlock from '@/components/SuburbBlock'
+import { treatmentSuburbs } from '@/data/treatment-suburbs'
 import { faqPlainText } from '@/data/dental-faqs'
 import { CONTENT_UPDATED } from '@/lib/content-dates'
-import { personNode, practiceNode } from '@/lib/schema'
+import { areasServed, personNode } from '@/lib/schema'
 import { withSocial } from '@/lib/seo'
 import {
   SCHEMA_ID,
   SITE_URL,
-  areasServed,
   business,
   clinicians,
   openingHours,
@@ -185,9 +186,6 @@ const appointmentSteps: { icon: IconName; title: string; body: string }[] = [
   { icon: 'chat', title: 'Explain before we proceed', body: 'Your diagnosis, treatment options and costs, before anything goes ahead.' },
 ]
 
-/** The suburbs named in the service-area line. */
-const namedSuburbs = ['St Kilda East', 'St Kilda', 'Balaclava', 'Caulfield', 'Elwood', 'Elsternwick', 'Windsor']
-
 const breadcrumbTrail: Crumb[] = [
   { name: 'Home', href: '/' },
   { name: 'Emergency dentist' },
@@ -228,7 +226,6 @@ const emergencySchema = {
         ? { reviewedBy: { '@id': personNode(reviewer)['@id'] }, lastReviewed: REVIEW.iso }
         : {}),
     },
-    practiceNode(),
     {
       '@type': 'Service',
       '@id': SCHEMA_ID.emergencyService,
@@ -483,8 +480,9 @@ export default function EmergencyPage() {
       {/* ── LOCAL SERVICE AREA ───────────────────────────── */}
       <section className="sec emg-area-sec">
         <div className="container reveal">
-          <p className="serves">
-            Emergency dental care for {namedSuburbs.slice(0, -1).join(', ')}, {namedSuburbs.at(-1)} and surrounding inner south-east Melbourne.{' '}
+          <SuburbBlock heading="Patients come to us from" suburbs={treatmentSuburbs('/emergency-dentist')} />
+          <p className="serves" style={{ marginTop: '18px' }}>
+            Emergency dental care for St Kilda East and the surrounding inner south-east of Melbourne.{' '}
             <Link href="/areas-we-serve">View all areas we serve &rarr;</Link>
           </p>
         </div>

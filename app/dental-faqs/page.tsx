@@ -15,7 +15,7 @@ import {
   faqId,
   faqPlainText,
 } from '@/data/dental-faqs'
-import { personNode, practiceNode } from '@/lib/schema'
+import { personNode } from '@/lib/schema'
 import { withSocial } from '@/lib/seo'
 import { SCHEMA_ID, SITE_URL, business, clinicians, telHref } from '@/lib/business'
 
@@ -232,7 +232,6 @@ const pageSchema = {
         ? { reviewedBy: { '@id': personNode(reviewer)['@id'] }, lastReviewed: FAQ_LAST_UPDATED.iso }
         : {}),
     },
-    practiceNode(),
     ...(reviewer ? [personNode(reviewer)] : []),
     {
       '@type': 'FAQPage',

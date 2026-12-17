@@ -11,7 +11,7 @@ import { business, SITE_URL, telHref } from '@/lib/business'
 import { breadcrumbId, pageSchema } from '@/lib/schema'
 
 export const metadata: Metadata = withSocial({
-  title: 'All Dental Services | East St Kilda Dental',
+  title: 'All Dental Services St Kilda East | East St Kilda Dental',
   description:
     'From everyday check-ups and cleans to implants, cosmetic care and orthodontics — all in one gentle, no-judgement practice in St Kilda East.',
   alternates: { canonical: `${SITE_URL}/services` },

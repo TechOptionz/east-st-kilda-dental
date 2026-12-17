@@ -8,7 +8,7 @@ import GetInTouch from '@/components/GetInTouch'
 import Photo from '@/components/Photo'
 import { withSocial } from '@/lib/seo'
 import { business, SCHEMA_ID, SITE_URL, telHref } from '@/lib/business'
-import { breadcrumbId, pageSchema, practiceNode } from '@/lib/schema'
+import { breadcrumbId, pageSchema } from '@/lib/schema'
 
 export const metadata: Metadata = withSocial({
   title: 'About Us | East St Kilda Dental — Gentle Care Since 1980',
@@ -31,7 +31,6 @@ export default function AboutPage() {
       <JsonLd data={pageSchema(metadata, '/about', {
         type: 'AboutPage',
         mainEntity: SCHEMA_ID.practice,
-        nodes: [practiceNode()],
       })} />
       <BreadcrumbBar trail={pageTrail('About')} id={breadcrumbId('/about')} />
 

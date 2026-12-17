@@ -6,11 +6,13 @@ import DetailsMotion from '@/components/DetailsMotion'
 import UtilityBar from '@/components/UtilityBar'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
+import JsonLd from '@/components/JsonLd'
 import Analytics, { AnalyticsNoScript } from '@/components/Analytics'
 import AnalyticsEvents from '@/components/AnalyticsEvents'
 import { Analytics as VercelAnalytics } from '@vercel/analytics/next'
 import { SITE_URL, business } from '@/lib/business'
 import { SHARE_IMAGE } from '@/lib/seo'
+import { siteSchema } from '@/lib/schema'
 
 /*
  * Both typefaces are served from files in app/fonts, not fetched by
@@ -137,6 +139,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <AnalyticsNoScript />
+        {/* The practice and website entities, in full, on every page. A search
+            engine reads one page at a time, so a page that only pointed at
+            them by @id left it without the name, address or hours. */}
+        <JsonLd data={siteSchema()} />
         <AnalyticsEvents />
         <ScrollEffects />
         <DetailsMotion />

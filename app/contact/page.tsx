@@ -7,8 +7,8 @@ import CallbackForm from '@/components/CallbackForm'
 import Photo from '@/components/Photo'
 import MapEmbed from '@/components/MapEmbed'
 import { withSocial } from '@/lib/seo'
-import { business, fullAddress, localityLine, SCHEMA_ID, SITE_URL, streetAddress, telHref } from '@/lib/business'
-import { breadcrumbId, pageSchema, practiceNode } from '@/lib/schema'
+import { GOOGLE_MAP_EMBED_URL, business, fullAddress, localityLine, SCHEMA_ID, SITE_URL, streetAddress, telHref } from '@/lib/business'
+import { breadcrumbId, pageSchema } from '@/lib/schema'
 
 export const metadata: Metadata = withSocial({
   title: 'Contact Us | East St Kilda Dental',
@@ -17,13 +17,44 @@ export const metadata: Metadata = withSocial({
   alternates: { canonical: `${SITE_URL}/contact` },
 })
 
+/**
+ * How to reach the clinic. Plain facts only, each one checkable: the tram stop
+ * and bus route were confirmed against PTV and Yarra Trams in December 2026.
+ * Route 604 took over from the 220 along Orrong Road in 2019.
+ */
+const gettingHere = [
+  {
+    title: 'By car',
+    text: 'From St Kilda and Windsor, follow Dandenong Road east. From Malvern and Carnegie, follow it west. From Toorak and Armadale, come south down Orrong Road, and from Elsternwick, come north up it. All four routes meet at our corner.',
+  },
+  {
+    title: 'Parking',
+    text: 'There is free off-street parking behind the clinic, off Orrong Road.',
+  },
+  {
+    title: 'By tram',
+    text: 'Routes 5 and 64 run along Dandenong Road from the city. Get off at stop 38, Orrong Road, which is at our corner.',
+  },
+  {
+    title: 'By bus',
+    text: 'Route 604 runs along Orrong Road between Elsternwick Station and Anzac Station.',
+  },
+  {
+    title: 'By train',
+    text: 'Armadale is our nearest station, a 10 to 15 minute walk away.',
+  },
+  {
+    title: 'Access',
+    text: `The clinic is wheelchair accessible. If you use a wheelchair or walker, or find steps hard, call ${business.telephoneDisplay} before you come and we'll explain the easiest way in from the car park or the tram.`,
+  },
+]
+
 export default function ContactPage() {
   return (
     <main>
       <JsonLd data={pageSchema(metadata, '/contact', {
         type: 'ContactPage',
         mainEntity: SCHEMA_ID.practice,
-        nodes: [practiceNode()],
       })} />
       <BreadcrumbBar trail={pageTrail('Contact')} id={breadcrumbId('/contact')} />
 
@@ -89,18 +120,63 @@ export default function ContactPage() {
       {/* ── FIND US ──────────────────────────────────────── */}
       <section className="sec">
         <div className="container">
+          <div className="sec-head center reveal">
+            <div className="eyebrow">Find us</div>
+            <h2>On the corner of <em>Dandenong and Orrong Roads</em></h2>
+          </div>
           <MapEmbed
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3151.5228534697304!2d145.00524827655942!3d-37.868064671969994!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6ad66a929a98bdf1%3A0xbda0fc5ba1f8b78a!2s364%20Dandenong%20Rd%2C%20St%20Kilda%20East%20VIC%203183!5e0!3m2!1sen!2sau!4v1749340000000!5m2!1sen!2sau"
-            title={`${business.name} — ${streetAddress}`}
+            src={GOOGLE_MAP_EMBED_URL}
+            title={`Map to ${business.name}, ${fullAddress}`}
             style={{ height: '380px', borderRadius: '18px' }}
           />
-          <div className="reveal" style={{ maxWidth: '48em', margin: '22px auto 0', textAlign: 'center' }}>
-            <p style={{ fontSize: '17px' }}>
-              We&apos;re on Dandenong Road at the corner of Orrong Road, with free off-street parking off Orrong Road. Trams 5 and 64 stop along Dandenong Road, and Balaclava Station on the Sandringham line is a short walk away.
-            </p>
-            <div style={{ marginTop: '14px' }}>
-              <Link href="/areas-we-serve" className="btn btn-ghost">See areas we serve</Link>
+        </div>
+      </section>
+
+      {/* ── WHAT TO LOOK FOR ─────────────────────────────── */}
+      <section className="sec alt">
+        <div className="container">
+          <div className="band reveal">
+            <Photo
+              src="/assets/about/our-story-clinic-corner.webp"
+              alt="The clinic from the street: a white building with a terracotta roof and a blue East St Kilda Clinic sign, beside the Dandenong Rd street sign"
+              hint="The clinic from the street, with the sign visible. Never stock."
+              sizes="(max-width: 860px) 100vw, 48vw"
+              style={{ minHeight: '320px' }}
+            />
+            <div className="bandtext">
+              <div className="eyebrow">What to look for</div>
+              <h2>A white building with a blue sign</h2>
+              <p>
+                We&apos;re at {fullAddress}, right on the corner at the Orrong Road traffic lights. Look for the white building with the terracotta roof. The sign out front says &ldquo;East St Kilda Clinic&rdquo;, with our name and phone number underneath.
+              </p>
+              <p>
+                If you can&apos;t spot us, call <a href={telHref}>{business.telephoneDisplay}</a> and we&apos;ll guide you in.
+              </p>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── GETTING HERE ─────────────────────────────────── */}
+      <section className="sec">
+        <div className="container">
+          <div className="sec-head center reveal">
+            <div className="eyebrow">Getting here</div>
+            <h2>By car, tram, bus or train</h2>
+          </div>
+          <div className="svc-grid reveal">
+            {gettingHere.map(({ title, text }) => (
+              <div className="svc" key={title}>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </div>
+            ))}
+          </div>
+          <div className="reveal" style={{ marginTop: '28px', textAlign: 'center' }}>
+            <p style={{ maxWidth: '44em', margin: '0 auto 16px' }}>
+              Coming from further out? Each of our suburb pages has the route and the usual drive time.
+            </p>
+            <Link href="/areas-we-serve" className="btn btn-ghost">See areas we serve</Link>
           </div>
         </div>
       </section>

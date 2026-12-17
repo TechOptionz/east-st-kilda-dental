@@ -890,27 +890,12 @@
   text-align: center;
   font-size: 15px;
   color: var(--ink-faint);
-  margin-top: 34px;
+  margin-top: 18px;
 }
 
 .areasNote a {
   color: var(--sage-deep);
   font-weight: 600;
-}
-
-/* The suburbs named inside the sentence. Underlined at the text's own weight,
-   so a long list (check-ups names eleven) reads as a sentence and the one
-   bold link stays the hub at the end. */
-.areasNote a.areasSuburb {
-  font-weight: 500;
-  text-decoration: underline;
-  text-decoration-color: var(--line);
-  text-underline-offset: 3px;
-}
-
-.areasNote a.areasSuburb:hover {
-  color: var(--clay-deep);
-  text-decoration-color: currentColor;
 }
 
 /* ---------- Photo frames ---------- */

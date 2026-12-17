@@ -24,7 +24,7 @@ export default function ServicePractitioners({ serviceSlug }: { serviceSlug: str
           <div key={p.slug} style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
             <Image
               src={p.image}
-              alt=""
+              alt={p.name}
               width={64}
               height={64}
               style={{ borderRadius: '50%', objectFit: 'cover', objectPosition: p.objectPosition ?? 'center top' }}

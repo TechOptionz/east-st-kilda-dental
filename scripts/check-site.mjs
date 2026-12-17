@@ -8,12 +8,13 @@
  *
  * Run on every push by .github/workflows/checks.yml. What it checks:
  *
- *   Pages      every sitemap URL answers 200 directly, is indexable, has one h1
- *              and names itself as its canonical.
+ *   Pages      every sitemap URL answers 200 directly, is indexable, has one h1,
+ *              names itself as its canonical, has a title of at most 60
+ *              characters that no other page uses, and alt text on every image.
  *   Links      every internal link and image on those pages resolves, without
  *              a redirect, and every #fragment exists on the page it points at.
- *   Schema     every JSON-LD block parses; breadcrumbs, FAQs and the practice
- *              carry what Google requires; every FAQ question is visible on its
+ *   Schema     every JSON-LD block parses; every page carries the practice in
+ *              full; breadcrumbs and FAQs have what Google requires; every FAQ question is visible on its
  *              page; every @id that is referenced is declared somewhere.
  *   Redirects  every old URL in next.config.ts goes to a live page in one hop
  *              (local build only: the list is read from .next).
@@ -30,6 +31,11 @@ const SITE = 'https://eaststkildadental.com.au'
 const BASE = (process.argv[2] ?? 'http://localhost:3000').replace(/\/$/, '')
 const IS_LOCAL = /\/\/(localhost|127\.0\.0\.1)/.test(BASE)
 const CONCURRENCY = 8
+const PRACTICE_ID = `${SITE}/#practice`
+const PRACTICE_NEEDS = [
+  'name', 'address', 'telephone', 'url', 'image', 'geo', 'hasMap',
+  'openingHoursSpecification', 'areaServed', 'hasOfferCatalog', 'sameAs',
+]
 
 const problems = []
 const fail = (where, what) => problems.push(`${where}: ${what}`)
@@ -64,7 +70,8 @@ if (paths.length < 50) fail('/sitemap.xml', `lists only ${paths.length} URLs`)
 const pages = new Map() // path → html
 const links = new Map() // path → Map(fragment or '' → page it was found on)
 const images = new Map() // path → page it was found on
-const declared = new Map() // @id → every property any page gives it
+const titles = new Map() // title → page it was found on
+const declared = new Set()
 const referenced = new Map() // @id → page it was found on
 
 await each(paths, async (path) => {
@@ -78,6 +85,14 @@ await each(paths, async (path) => {
   }
   const h1s = html.match(/<h1\b/g)?.length ?? 0
   if (h1s !== 1) fail(path, `has ${h1s} h1 headings`)
+  const title = decode(html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '')
+  if (!title) fail(path, 'has no title')
+  if (title.length > 60) fail(path, `title is ${title.length} characters: ${title}`)
+  if (titles.has(title)) fail(path, `has the same title as ${titles.get(title)}`)
+  titles.set(title, path)
+  for (const [img] of html.matchAll(/<img\b[^>]*>/g)) {
+    if (!/\salt="[^"]+"/.test(img)) fail(path, `image has no alt text: ${decode(img.match(/\ssrc="([^"]*)"/)?.[1] ?? img)}`)
+  }
   const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1]
   if (canonical?.replace(/\/$/, '') !== `${SITE}${path}`.replace(/\/$/, '')) fail(path, `canonical is ${canonical}`)
 
@@ -101,6 +116,7 @@ function checkSchema(path, html) {
   const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
   if (!blocks.length) return fail(path, 'has no JSON-LD')
   const text = squash(visibleText(html))
+  const practice = {}
 
   for (const [, json] of blocks) {
     let data
@@ -114,10 +130,15 @@ function checkSchema(path, html) {
     walk(data, (node) => {
       const id = node['@id']
       if (id && Object.keys(node).length === 1) return void referenced.set(id, path)
-      if (id) declared.set(id, { ...declared.get(id), ...node })
+      if (id) declared.add(id)
+      if (id === PRACTICE_ID) Object.assign(practice, node)
       checkNode(path, node, text)
     })
   }
+
+  // In full on every page, not just pointed at: a search engine reads one page
+  // at a time.
+  for (const key of PRACTICE_NEEDS) if (!practice[key]) fail(path, `practice schema has no ${key}`)
 }
 
 function walk(value, visit) {
@@ -156,13 +177,6 @@ function checkNode(path, node, text) {
 
 for (const [id, path] of referenced) {
   if (!declared.has(id)) fail(path, `schema refers to ${id}, which no page declares`)
-}
-
-// The practice is one entity described across many pages, some of which only
-// name it, so it is checked as a whole and not page by page.
-const practice = declared.get(`${SITE}/#practice`) ?? {}
-for (const key of ['name', 'address', 'telephone', 'url', 'image', 'geo', 'openingHoursSpecification', 'sameAs']) {
-  if (!practice[key]) fail('practice schema', `has no ${key}`)
 }
 
 // ── Links and images ─────────────────────────────────────

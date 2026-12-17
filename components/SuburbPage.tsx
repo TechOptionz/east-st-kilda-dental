@@ -9,8 +9,9 @@ import HealthFundLogos from '@/components/HealthFundLogos'
 import JsonLd from '@/components/JsonLd'
 import MapEmbed from '@/components/MapEmbed'
 import StickyCallBar from '@/components/StickyCallBar'
+import SuburbBlock from '@/components/SuburbBlock'
 import { nearbySuburbs, requireSuburb, suburbPath, type SuburbData, type SuburbHeading } from '@/data/suburbs'
-import { SCHEMA_ID, SITE_URL, business, fullAddress, telHref } from '@/lib/business'
+import { GOOGLE_MAP_EMBED_URL, SCHEMA_ID, SITE_URL, business, fullAddress, telHref } from '@/lib/business'
 import { withSocial } from '@/lib/seo'
 import styles from './SuburbPage.module.css'
 
@@ -45,9 +46,6 @@ function googleDirections(s: SuburbData) {
 function appleDirections(s: SuburbData) {
   return `https://maps.apple.com/?saddr=${encodeURIComponent(origin(s))}&daddr=${encodeURIComponent(destination)}&dirflg=d`
 }
-
-/** Embedded map of the clinic itself, not of the suburb. */
-const MAP_SRC = `https://www.google.com/maps?q=${encodeURIComponent(destination)}&output=embed`
 
 /**
  * A heading with its `em` run in italic clay.
@@ -251,14 +249,7 @@ export default function SuburbPage({ slug }: { slug: string }) {
           {/* Suburb → suburb. The page's own links to its neighbours, and
               they run both ways: nearbySuburbs is built from pairs, so every page
               named here names this one back. */}
-          <nav className={`${styles.nearby} reveal`} aria-labelledby="nearby-suburbs">
-            <h3 id="nearby-suburbs">Nearby suburbs</h3>
-            <ul>
-              {nearbySuburbs(s.slug).map((n) => (
-                <li key={n.slug}><Link href={suburbPath(n.slug)}>{n.name}</Link></li>
-              ))}
-            </ul>
-          </nav>
+          <SuburbBlock heading="Nearby suburbs" suburbs={nearbySuburbs(s.slug)} className="reveal" />
         </div>
       </section>
 
@@ -280,7 +271,7 @@ export default function SuburbPage({ slug }: { slug: string }) {
           <MapEmbed
             className={`${styles.ghMap} reveal`}
             title={`Map to ${business.name}, ${fullAddress}`}
-            src={MAP_SRC}
+            src={GOOGLE_MAP_EMBED_URL}
           />
         </div>
       </section>

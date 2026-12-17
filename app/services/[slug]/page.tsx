@@ -7,9 +7,10 @@ import JsonLd from '@/components/JsonLd'
 import Photo from '@/components/Photo'
 import ServicePractitioners from '@/components/ServicePractitioners'
 import ServiceEducation from '@/components/ServiceEducation'
-import SuburbLinks from '@/components/SuburbLinks'
+import SuburbBlock from '@/components/SuburbBlock'
 import { services, getService, relatedSub, type ServiceData } from '@/data/services'
-import { suburbsFor } from '@/data/suburbs'
+import { treatmentSuburbs } from '@/data/treatment-suburbs'
+import { areasServed } from '@/lib/schema'
 import { withSocial } from '@/lib/seo'
 import { SCHEMA_ID, SITE_URL, business, comprehensiveCareVisit, telHref } from '@/lib/business'
 import s from '../service.module.css'
@@ -69,7 +70,7 @@ const SHARED_STATS = [
 ]
 
 /** Used as the third figure when a service has no meaningful number of its own. */
-const FALLBACK_STAT = { count: 15, suffix: '', label: 'Suburbs we care for' }
+const FALLBACK_STAT = { count: areasServed.length, suffix: '', label: 'Suburbs we care for' }
 
 /** "10000" + "+" → "10,000+". The count-up observer reads the raw number. */
 const statDisplay = (stat: { count: number; suffix: string }) =>
@@ -136,7 +137,6 @@ export default async function ServicePage({ params }: Props) {
   const badge = heroBadge(service)
   const stats = [...SHARED_STATS, service.stat ?? FALLBACK_STAT]
   const subject = service.shortName ?? service.h1em
-  const localSuburbs = suburbsFor(`/services/${slug}`)
   const detailPhoto = supportPhoto(service.detailImage, service.detailAlt, DETAIL_PHOTO)
   const whoPhoto = supportPhoto(service.whoImage, service.whoAlt, WHO_PHOTO)
   const quotePhoto = supportPhoto(service.quoteImage, service.quoteAlt, QUOTE_PHOTO)
@@ -144,8 +144,8 @@ export default async function ServicePage({ params }: Props) {
   // ── STRUCTURED DATA ─────────────────────────────────────
   //
   // The same graph shape as the suburb pages: WebPage, Service and FAQPage,
-  // each referencing the practice and website entities declared on the home page
-  // rather than redeclaring them. This gives search engines a Service node for
+  // each referencing the practice and website entities the root layout declares
+  // on every page. This gives search engines a Service node for
   // every treatment the practice offers, with its FAQ questions quoted verbatim
   // from the visible page — the requirement for FAQ rich results.
   //
@@ -174,7 +174,7 @@ export default async function ServicePage({ params }: Props) {
         '@type': 'Service',
         '@id': `${url}#service`,
         serviceType: service.eyebrow,
-        name: service.meta.title.replace(/ \| .+$/, ''),
+        name: service.name,
         description: service.meta.description,
         provider: { '@id': SCHEMA_ID.practice },
         areaServed: {
@@ -555,17 +555,11 @@ export default async function ServicePage({ params }: Props) {
 
           {/* Treatment → location. Suburb pages are out of the main menu, so
               this is the contextual path into them from the service they are
-              most often searched alongside. The suburbs named are the ones
-              whose own page is about this treatment (suburbsFor reads each
-              suburb's `links` in reverse), so the list differs from service to
-              service; a service no suburb points at keeps the plain line. */}
-          <p className={`${s.areasNote} reveal`} style={{ transitionDelay: '.34s' }}>
-            Caring for {business.address.addressLocality} and the surrounding suburbs
-            {localSuburbs.length > 0 && (
-              <>, including <SuburbLinks suburbs={localSuburbs} linkClassName={s.areasSuburb} /></>
-            )}
-            .{' '}
-            <Link href="/areas-we-serve">See the areas we serve &rarr;</Link>
+              most often searched alongside. The list differs from service to
+              service; see data/treatment-suburbs.ts for how it is chosen. */}
+          <SuburbBlock heading="Patients come to us from" suburbs={treatmentSuburbs(`/services/${slug}`)} className="reveal" />
+          <p className={`${s.areasNote} reveal`}>
+            <Link href="/areas-we-serve">See all the areas we serve &rarr;</Link>
           </p>
         </div>
       </section>

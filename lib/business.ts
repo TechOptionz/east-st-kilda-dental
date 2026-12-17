@@ -88,9 +88,23 @@ export const business = {
     latitude: -37.8606393,
     longitude: 145.0101836,
   },
-  hasMap:
-    'https://www.google.com/maps?q=East+St+Kilda+Dental,+364+Dandenong+Rd,+St+Kilda+East+VIC+3183',
+  /**
+   * The Google Business Profile by its customer ID (CID), which names the one
+   * listing outright. A Maps search can resolve to somewhere else.
+   */
+  hasMap: 'https://maps.google.com/?cid=2069137169460990995',
 } as const
+
+/**
+ * The map embedded on the home, contact, booking and suburb pages.
+ *
+ * A place embed of the practice's own Google listing (the 0x…:0x… pair is its
+ * ID; the second half is the CID above in hex), so the map card carries the
+ * practice's name, rating and reviews. Embedding the street address instead
+ * gives a pin labelled "364 Dandenong Rd" with none of those.
+ */
+export const GOOGLE_MAP_EMBED_URL =
+  'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3151.5!2d145.0101836!3d-37.8606393!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6ad669cc1b29e941%3A0x1cb70d4af9479413!2sEast%20St%20Kilda%20Dental!5e0!3m2!1sen!2sau'
 
 /**
  * Where "Read all reviews" links: the practice's Google Maps listing, which
@@ -157,24 +171,9 @@ export const openingHours = [
   { days: ['Saturday'], opens: '09:00', closes: '16:00' },
 ] as const
 
-export const areasServed = [
-  'St Kilda East',
-  'St Kilda',
-  'Balaclava',
-  'Elwood',
-  'Elsternwick',
-  'Caulfield',
-  'Ripponlea',
-] as const
-
-/**
- * The practice's public profiles that the footer links to, as icons.
- *
- * `google` is the Business Profile by its customer ID (CID), which names the
- * one listing outright — a Maps search can resolve to somewhere else.
- */
+/** The practice's public profiles that the footer links to, as icons. */
 export const SOCIAL_LINKS = {
-  google: 'https://maps.google.com/?cid=2069137169460990995',
+  google: business.hasMap,
   facebook: 'https://www.facebook.com/eaststkildadental/',
   instagram: 'https://www.instagram.com/eaststkildadental/',
 } as const

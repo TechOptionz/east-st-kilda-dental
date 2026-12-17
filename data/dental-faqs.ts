@@ -414,7 +414,7 @@ export const faqCategories: DentalFaqCategory[] = [
       },
       {
         q: 'Is parking available?',
-        a: 'Yes. There is free off-street parking off Orrong Road. Trams 5 and 64 stop along Dandenong Road, and Balaclava Station on the Sandringham line is a short walk away.',
+        a: 'Yes. There is free off-street parking off Orrong Road. Trams 5 and 64 stop at our corner (stop 38, Orrong Road), and Armadale station is a 10–15 minute walk.',
       },
       {
         q: 'Can I book online?',

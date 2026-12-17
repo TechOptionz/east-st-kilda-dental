@@ -13,12 +13,11 @@ import HomeOffers from '@/components/HomeOffers'
 import MapEmbed from '@/components/MapEmbed'
 import ReviewMarquee from '@/components/ReviewMarquee'
 import { suburbs, suburbPath } from '@/data/suburbs'
-import { GOOGLE_REVIEWS_URL, SCHEMA_ID, SITE_URL, areasServed, business, clinicianId, clinicians, comprehensiveCareVisit, fullAddress, openingHours, socialProfiles, telHref } from '@/lib/business'
+import { GOOGLE_MAP_EMBED_URL, GOOGLE_REVIEWS_URL, SCHEMA_ID, SITE_URL, business, clinicianId, clinicians, fullAddress, telHref } from '@/lib/business'
 import { withSocial } from '@/lib/seo'
-import { contactPointNode } from '@/lib/schema'
 
 export const metadata = withSocial({
-  title: 'Dentist St Kilda | Best Dentist Near Me | Dental Clinic St Kilda East',
+  title: 'Dentist St Kilda | East St Kilda Dental',
   description:
     'Experienced dentists in St Kilda, trusted by local families since 1980. Gentle, judgement-free care for check-ups, emergencies and cosmetic dentistry. Book today.',
   alternates: { canonical: `${SITE_URL}/` },
@@ -172,41 +171,15 @@ const homeServices: {
 const summarySentence =
   `Gentle, thorough dental care for individuals and families, from regular check-ups to emergencies and comprehensive dental care.`
 
-// One connected JSON-LD @graph for the home page: the practice, the four named
-// clinicians and the website. Every fact comes from lib/business.ts.
+// The four named clinicians. The practice they work for and the website are
+// declared on every page by the root layout. Every fact comes from
+// lib/business.ts.
 //
 // No Review or aggregateRating markup here, deliberately, per the AHPRA
 // advertising guidance.
 const homeSchema = {
   '@context': 'https://schema.org',
   '@graph': [
-    {
-      '@type': 'Dentist',
-      '@id': SCHEMA_ID.practice,
-      name: business.name,
-      description: business.description,
-      url: business.url,
-      image: `${SITE_URL}/assets/shared/meet-our-team.webp`,
-      logo: { '@type': 'ImageObject', url: `${SITE_URL}/assets/brand/eskd-logo.png` },
-      foundingDate: String(business.foundedYear),
-      telephone: business.telephone,
-      email: business.email,
-      contactPoint: contactPointNode(),
-      currenciesAccepted: business.currenciesAccepted,
-      address: { '@type': 'PostalAddress', ...business.address },
-      geo: { '@type': 'GeoCoordinates', ...business.geo },
-      hasMap: business.hasMap,
-      openingHoursSpecification: openingHours.map((h) => ({
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: [...h.days],
-        opens: h.opens,
-        closes: h.closes,
-      })),
-      areaServed: areasServed.map((name) => ({ '@type': 'City', name })),
-      sameAs: socialProfiles,
-      makesOffer: { '@type': 'Offer', ...comprehensiveCareVisit },
-      employee: clinicians.map((c) => ({ '@id': clinicianId(c.slug) })),
-    },
     ...clinicians.map((c) => ({
       '@type': 'Person',
       '@id': clinicianId(c.slug),
@@ -214,13 +187,6 @@ const homeSchema = {
       jobTitle: c.jobTitle,
       worksFor: { '@id': SCHEMA_ID.practice },
     })),
-    {
-      '@type': 'WebSite',
-      '@id': SCHEMA_ID.website,
-      url: business.url,
-      name: business.name,
-      publisher: { '@id': SCHEMA_ID.practice },
-    },
   ],
 }
 
@@ -830,12 +796,12 @@ export default function Home() {
             <MapEmbed
               className="ph reveal"
               title={`Map to ${business.name}, ${fullAddress}`}
-              src={`https://www.google.com/maps?q=${encodeURIComponent(`${business.name}, ${fullAddress}`)}&output=embed`}
+              src={GOOGLE_MAP_EMBED_URL}
             />
             <div className="reveal">
               <p style={{ marginBottom: '6px' }}><b style={{ color: 'var(--ink)' }}>{fullAddress}</b></p>
               <p style={{ fontSize: '15.5px', marginBottom: '22px' }}>
-                Off-street parking off Orrong Road · Trams 5 &amp; 64 and bus 220 nearby · Armadale station a 10–15 min walk · Wheelchair accessible
+                Off-street parking off Orrong Road · Trams 5 &amp; 64 and bus 604 nearby · Armadale station a 10–15 min walk · Wheelchair accessible
               </p>
               {/* The same four facts as the line above, cut to a length that
                   fits one line beside the map. Phone only — display:none from

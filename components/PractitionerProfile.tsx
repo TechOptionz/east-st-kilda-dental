@@ -228,14 +228,6 @@ export default function PractitionerProfilePage({ slug }: { slug: string }) {
           : {}),
         ...(has(p.sameAs) ? { sameAs: p.sameAs } : {}),
       },
-      // A reference to the practice, not a second copy: the full Dentist node
-      // lives on the home page under the same @id.
-      {
-        '@type': 'Dentist',
-        '@id': SCHEMA_ID.practice,
-        name: business.name,
-        url: business.url,
-      },
     ],
   }
 
@@ -322,7 +314,7 @@ export default function PractitionerProfilePage({ slug }: { slug: string }) {
                 </figure>
               )}
               <div className={styles.byline}>
-                <Image src={p.image} alt="" width={56} height={56} style={{ objectPosition: p.objectPosition }} />
+                <Image src={p.image} alt={p.name} width={56} height={56} style={{ objectPosition: p.objectPosition }} />
                 <span>
                   <b>{p.name}</b>
                   {p.roles.join(' · ')}
@@ -475,7 +467,7 @@ export default function PractitionerProfilePage({ slug }: { slug: string }) {
               <Image
                 className={styles.outsideAvatar}
                 src={p.image}
-                alt=""
+                alt={p.name}
                 width={120}
                 height={120}
                 style={{ objectPosition: p.objectPosition }}
@@ -562,7 +554,7 @@ export default function PractitionerProfilePage({ slug }: { slug: string }) {
             <Image
               className={styles.ctaAvatar}
               src={p.image}
-              alt=""
+              alt={p.name}
               width={84}
               height={84}
               style={{ objectPosition: p.objectPosition }}

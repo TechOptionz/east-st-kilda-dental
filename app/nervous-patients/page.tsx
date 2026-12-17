@@ -6,13 +6,15 @@ import type { Crumb } from '@/components/Breadcrumb'
 import CallbackForm from '@/components/CallbackForm'
 import CarouselNav from '@/components/CarouselNav'
 import JsonLd from '@/components/JsonLd'
+import SuburbBlock from '@/components/SuburbBlock'
+import { treatmentSuburbs } from '@/data/treatment-suburbs'
 import Ico, { type IconName } from '@/components/LineIcon'
 import Photo from '@/components/Photo'
 import ReviewMarquee from '@/components/ReviewMarquee'
 import { practitionerPath } from '@/data/practitioners'
-import { faqPageNode, personNode, practiceNode } from '@/lib/schema'
+import { areasServed, faqPageNode, personNode } from '@/lib/schema'
 import { withSocial } from '@/lib/seo'
-import { GOOGLE_REVIEWS_URL, SCHEMA_ID, SITE_URL, areasServed, business, clinicians, telHref } from '@/lib/business'
+import { GOOGLE_REVIEWS_URL, SCHEMA_ID, SITE_URL, business, clinicians, telHref } from '@/lib/business'
 
 const PAGE_URL = `${SITE_URL}/nervous-patients`
 
@@ -196,7 +198,6 @@ const pageSchema = {
       breadcrumb: { '@id': `${PAGE_URL}#breadcrumb` },
       inLanguage: 'en-AU',
     },
-    practiceNode(),
     {
       '@type': 'Service',
       '@id': `${PAGE_URL}#service`,
@@ -493,6 +494,8 @@ export default function GentlePage() {
               ))}
             </div>
           </div>
+
+          <SuburbBlock heading="Patients come to us from" suburbs={treatmentSuburbs('/nervous-patients')} className="reveal" />
         </div>
       </section>
     </main>

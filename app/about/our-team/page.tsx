@@ -131,14 +131,6 @@ const teamSchema = {
       about: { '@id': SCHEMA_ID.practice },
       inLanguage: 'en-AU',
     },
-    // A reference to the practice node, not a second copy of it: this page is
-    // where the full clinical roster is listed, so it is where employee belongs.
-    {
-      '@type': 'Dentist',
-      '@id': SCHEMA_ID.practice,
-      name: business.name,
-      employee: clinicians.map(c => ({ '@id': clinicianId(c.slug) })),
-    },
     ...clinicians.map(c => ({
       '@type': 'Person',
       '@id': clinicianId(c.slug),

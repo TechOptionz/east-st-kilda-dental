@@ -6,18 +6,19 @@ import type { Crumb } from '@/components/Breadcrumb'
 import CallbackForm from '@/components/CallbackForm'
 import CarouselNav from '@/components/CarouselNav'
 import JsonLd from '@/components/JsonLd'
+import SuburbBlock from '@/components/SuburbBlock'
+import { treatmentSuburbs } from '@/data/treatment-suburbs'
 import Ico, { type IconName } from '@/components/LineIcon'
 import Photo from '@/components/Photo'
 import { practitionerPath } from '@/data/practitioners'
 import ReviewMarquee from '@/components/ReviewMarquee'
-import { faqPageNode, personNode, practiceNode } from '@/lib/schema'
+import { areasServed, faqPageNode, personNode } from '@/lib/schema'
 import { withSocial } from '@/lib/seo'
 import {
   BOOKING_URL,
   GOOGLE_REVIEWS_URL,
   SCHEMA_ID,
   SITE_URL,
-  areasServed,
   business,
   clinicians,
   comprehensiveCareVisit,
@@ -26,7 +27,7 @@ import {
 
 const PAGE_URL = `${SITE_URL}/new-patient-comprehensive-care-visit`
 
-const TITLE = 'New Patient Dentist Visit St Kilda East | East St Kilda Dental'
+const TITLE = 'New Patient Visit St Kilda East | East St Kilda Dental'
 const DESCRIPTION =
   'A thorough 60–75 minute new patient visit in St Kilda East. Learn what needs attention, what can wait and your options, without pressure or judgement.'
 
@@ -201,7 +202,6 @@ const pageSchema = {
       breadcrumb: { '@id': `${PAGE_URL}#breadcrumb` },
       inLanguage: 'en-AU',
     },
-    practiceNode(),
     {
       '@type': 'Service',
       '@id': `${PAGE_URL}#service`,
@@ -631,6 +631,8 @@ export default function OfferPage() {
               ))}
             </div>
           </div>
+
+          <SuburbBlock heading="Patients come to us from" suburbs={treatmentSuburbs('/new-patient-comprehensive-care-visit')} className="reveal" />
         </div>
       </section>
 

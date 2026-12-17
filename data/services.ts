@@ -143,7 +143,7 @@ export const services: ServiceData[] = [
       { label: 'Fees & funds', href: '/fees' },
     ],
     meta: {
-      title: 'Dental Check-ups & Exams | East St Kilda Dental',
+      title: 'Dental Check-ups St Kilda East | East St Kilda Dental',
       description: 'Thorough, gentle dental check-ups in St Kilda East. We catch problems early and leave you with a clear care plan. Book your visit today.',
     },
   },
@@ -215,7 +215,7 @@ export const services: ServiceData[] = [
       { label: 'Fees & funds', href: '/fees' },
     ],
     meta: {
-      title: 'Professional Dental Cleans & Hygiene | East St Kilda Dental',
+      title: 'Dental Cleans & Hygiene St Kilda East | East St Kilda Dental',
       description: 'Gentle professional dental cleans in St Kilda East. Scale, clean and polish — removes tartar and keeps gums healthy. Book today.',
     },
   },
@@ -286,7 +286,7 @@ export const services: ServiceData[] = [
       { label: 'Fees & funds', href: '/fees' },
     ],
     meta: {
-      title: "Children's Dentistry | East St Kilda Dental",
+      title: "Children's Dentistry St Kilda East | East St Kilda Dental",
       description: "Gentle children's dentistry in St Kilda East. Medicare CDBS accepted. Building positive dental habits from the first tooth.",
     },
   },
@@ -356,7 +356,7 @@ export const services: ServiceData[] = [
       { label: 'Fees & funds', href: '/fees' },
     ],
     meta: {
-      title: 'Custom Mouthguards | East St Kilda Dental',
+      title: 'Custom Mouthguards St Kilda East | East St Kilda Dental',
       description: 'Custom sports mouthguards and night guards in St Kilda East. Superior fit and protection for sport and grinding. Book online.',
     },
   },
@@ -426,7 +426,7 @@ export const services: ServiceData[] = [
       { label: 'Fees & funds', href: '/fees' },
     ],
     meta: {
-      title: 'TMJ & Jaw Pain Treatment | East St Kilda Dental',
+      title: 'TMJ & Jaw Pain St Kilda East | East St Kilda Dental',
       description: 'TMJ assessment and jaw pain treatment in St Kilda East. Custom splints, bite analysis and expert care. Book today.',
     },
   },
@@ -497,7 +497,7 @@ export const services: ServiceData[] = [
       { label: 'Fees & funds', href: '/fees' },
     ],
     meta: {
-      title: 'Myofunctional Therapy | East St Kilda Dental',
+      title: 'Myofunctional Therapy St Kilda East | East St Kilda Dental',
       description: 'Myofunctional therapy in St Kilda East. Correct tongue posture, breathing and swallowing to improve orthodontic and airway health.',
     },
   },
@@ -567,7 +567,7 @@ export const services: ServiceData[] = [
       { label: 'Fees & funds', href: '/fees' },
     ],
     meta: {
-      title: 'Tooth-Coloured Fillings | East St Kilda Dental',
+      title: 'Tooth-Coloured Fillings St Kilda East | East St Kilda Dental',
       description: 'Natural tooth-coloured fillings in St Kilda East. Gentle, minimally invasive composite restorations. Book today.',
     },
   },
@@ -638,7 +638,7 @@ export const services: ServiceData[] = [
       { label: 'Fees & funds', href: '/fees' },
     ],
     meta: {
-      title: 'Dental Crowns & Bridges | East St Kilda Dental',
+      title: 'Dental Crowns & Bridges St Kilda East | East St Kilda Dental',
       description: 'Custom crowns and bridges in St Kilda East. Natural ceramic and zirconia restorations that look and last. Book today.',
     },
   },
@@ -708,7 +708,7 @@ export const services: ServiceData[] = [
       { label: 'Fees & funds', href: '/fees' },
     ],
     meta: {
-      title: 'Root Canal Therapy | East St Kilda Dental',
+      title: 'Root Canal Therapy St Kilda East | East St Kilda Dental',
       description: 'Gentle root canal therapy in St Kilda East. Save your tooth, relieve pain, and restore full function. Book today.',
     },
   },
@@ -779,7 +779,7 @@ export const services: ServiceData[] = [
       { label: 'Fees & funds', href: '/fees' },
     ],
     meta: {
-      title: 'Onlays & Inlays | East St Kilda Dental',
+      title: 'Onlays & Inlays St Kilda East | East St Kilda Dental',
       description: 'Ceramic onlays and inlays in St Kilda East — stronger than a filling, more conservative than a crown. Book today.',
     },
   },
@@ -849,7 +849,7 @@ export const services: ServiceData[] = [
       { label: 'Fees & funds', href: '/fees' },
     ],
     meta: {
-      title: 'Dentures | East St Kilda Dental',
+      title: 'Dentures St Kilda East | East St Kilda Dental',
       description: 'Custom full and partial dentures in St Kilda East. Natural appearance, comfortable fit — including implant-supported options. Book today.',
     },
   },
@@ -919,7 +919,7 @@ export const services: ServiceData[] = [
       { label: 'Fees & funds', href: '/fees' },
     ],
     meta: {
-      title: 'Extractions & Wisdom Teeth | East St Kilda Dental',
+      title: 'Wisdom Teeth Extraction St Kilda East | East St Kilda Dental',
       description: 'Gentle tooth extractions and wisdom teeth removal in St Kilda East. Same-week appointments for urgent cases. Book today.',
     },
   },
@@ -990,7 +990,7 @@ export const services: ServiceData[] = [
       { label: 'Fees & funds', href: '/fees' },
     ],
     meta: {
-      title: 'Smile Design | East St Kilda Dental',
+      title: 'Smile Design St Kilda East | East St Kilda Dental',
       description: 'Smile design consultations in St Kilda East. Digital preview, personalised plan — veneers, whitening, bonding and more. Book today.',
     },
   },
@@ -1060,7 +1060,7 @@ export const services: ServiceData[] = [
       { label: 'Fees & funds', href: '/fees' },
     ],
     meta: {
-      title: 'Porcelain Veneers | East St Kilda Dental',
+      title: 'Porcelain Veneers St Kilda East | East St Kilda Dental',
       description: 'Custom porcelain veneers in St Kilda East. Natural-looking, designed to suit your face. Book a smile design consultation today.',
     },
   },
@@ -1130,7 +1130,7 @@ export const services: ServiceData[] = [
       { label: 'Fees & funds', href: '/fees' },
     ],
     meta: {
-      title: 'Teeth Whitening | East St Kilda Dental',
+      title: 'Teeth Whitening St Kilda East | East St Kilda Dental',
       description: 'Professional teeth whitening in St Kilda East. In-chair and custom take-home options. Safe, dentist-supervised and effective. Book today.',
     },
   },
@@ -1199,7 +1199,7 @@ export const services: ServiceData[] = [
       { label: 'Fees & funds', href: '/fees' },
     ],
     meta: {
-      title: 'Invisalign & Clear Aligners | East St Kilda Dental',
+      title: 'Invisalign & Aligners St Kilda East | East St Kilda Dental',
       description: 'Certified Invisalign provider in St Kilda East. Discreet teeth straightening with a digital preview of your new smile. Book today.',
     },
   },
@@ -1270,7 +1270,7 @@ export const services: ServiceData[] = [
       { label: 'Fees & funds', href: '/fees' },
     ],
     meta: {
-      title: 'Braces | East St Kilda Dental',
+      title: 'Braces St Kilda East | East St Kilda Dental',
       description: 'Traditional and ceramic braces in St Kilda East. Effective orthodontic treatment for teens and adults. Book a consultation today.',
     },
   },
@@ -1341,7 +1341,7 @@ export const services: ServiceData[] = [
       { label: 'Fees & funds', href: '/fees' },
     ],
     meta: {
-      title: 'Single Dental Implants | East St Kilda Dental',
+      title: 'Dental Implants St Kilda East | East St Kilda Dental',
       description: 'Permanent single tooth replacement with dental implants in St Kilda East. Natural look and feel — can last a lifetime. Book today.',
     },
   },
@@ -1412,7 +1412,7 @@ export const services: ServiceData[] = [
       { label: 'Fees & funds', href: '/fees' },
     ],
     meta: {
-      title: 'All-on-4 & Full Arch Implants | East St Kilda Dental',
+      title: 'All-on-4 Implants St Kilda East | East St Kilda Dental',
       description: 'All-on-4 and full arch dental implants in St Kilda East. Permanent complete-smile restoration from four implants. Book today.',
     },
   },
@@ -1481,7 +1481,7 @@ export const services: ServiceData[] = [
       { label: 'Fees & funds', href: '/fees' },
     ],
     meta: {
-      title: 'Bone Grafting | East St Kilda Dental',
+      title: 'Bone Grafting St Kilda East | East St Kilda Dental',
       description: 'Bone grafting in St Kilda East to prepare the jaw for dental implants. Predictable, comfortable and effective. Book today.',
     },
   },

@@ -1,28 +1,59 @@
 import type { Metadata } from 'next'
+import { services } from '@/data/services'
+import { suburbs } from '@/data/suburbs'
 import {
   SCHEMA_ID,
   SITE_URL,
-  areasServed,
   business,
   clinicianId,
   clinicianUrl,
   clinicians,
+  comprehensiveCareVisit,
   openingHours,
   socialProfiles,
 } from './business'
 
 /**
- * JSON-LD node builders shared by the landing pages.
+ * JSON-LD node builders.
  *
- * Every node reuses the @id the home and team pages already declare, so a page
- * that restates the practice or a clinician adds facts to the same entity
- * rather than inventing a second one. Every fact comes from lib/business.ts.
+ * The practice and the website are declared in full on every page, by the root
+ * layout (siteSchema). Everything a page adds itself points at those two by
+ * @id, so it attaches to the same entity rather than inventing a second one.
+ * Every fact comes from lib/business.ts and the data files.
  *
  * No Review or aggregateRating anywhere, per AHPRA advertising guidance.
  */
 
+/**
+ * Every suburb the practice serves: St Kilda East itself, whose page is the home
+ * page, and each suburb with a landing page.
+ *
+ * Here rather than in lib/business.ts because that file is bundled into the
+ * header in the browser, and the suburb pages' copy would go with it.
+ */
+export const areasServed = [business.address.addressLocality, ...suburbs.map((s) => s.name)]
+
+/**
+ * Every treatment, as the practice's OfferCatalog. Each entry is the Service
+ * node its own page declares, by the same @id. No prices: nothing is quoted
+ * before the practice has seen the patient.
+ */
+const offerCatalogNode = () => ({
+  '@type': 'OfferCatalog',
+  '@id': `${SITE_URL}/#treatments`,
+  name: 'Dental treatments',
+  itemListElement: [
+    ...services.map((s) => ({ path: `/services/${s.slug}`, name: s.name })),
+    { path: '/emergency-dentist', name: 'Emergency dental care' },
+    { path: '/nervous-patients', name: 'Gentle dentistry for nervous patients' },
+  ].map(({ path, name }) => ({
+    '@type': 'Offer',
+    itemOffered: { '@type': 'Service', '@id': `${SITE_URL}${path}#service`, name, url: `${SITE_URL}${path}` },
+  })),
+})
+
 /** How to reach the practice, as the Organization's ContactPoint. */
-export const contactPointNode = () => ({
+const contactPointNode = () => ({
   '@type': 'ContactPoint',
   contactType: 'customer service',
   telephone: business.telephone,
@@ -31,8 +62,8 @@ export const contactPointNode = () => ({
   availableLanguage: 'English',
 })
 
-/** The practice as a Dentist (a LocalBusiness subtype), with its core facts. */
-export const practiceNode = () => ({
+/** The practice as a Dentist (a LocalBusiness subtype), in full. */
+const practiceNode = () => ({
   '@type': 'Dentist',
   '@id': SCHEMA_ID.practice,
   name: business.name,
@@ -56,7 +87,24 @@ export const practiceNode = () => ({
   })),
   areaServed: areasServed.map((name) => ({ '@type': 'City', name })),
   sameAs: socialProfiles,
+  makesOffer: { '@type': 'Offer', ...comprehensiveCareVisit },
+  hasOfferCatalog: offerCatalogNode(),
   employee: clinicians.map((c) => ({ '@id': clinicianId(c.slug) })),
+})
+
+/** The practice and its website: the two entities every page belongs to. Rendered by the root layout. */
+export const siteSchema = () => ({
+  '@context': 'https://schema.org',
+  '@graph': [
+    practiceNode(),
+    {
+      '@type': 'WebSite',
+      '@id': SCHEMA_ID.website,
+      url: business.url,
+      name: business.name,
+      publisher: { '@id': SCHEMA_ID.practice },
+    },
+  ],
 })
 
 /**

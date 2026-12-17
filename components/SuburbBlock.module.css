@@ -1,0 +1,39 @@
+/* Quieter than the section it follows: it is a way onward, not part of what the
+   section says. */
+.block {
+  margin: 32px auto 0;
+  text-align: center;
+}
+.block h3 {
+  font-family: var(--body);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin-bottom: 12px;
+}
+.block ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.block a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1.5px solid var(--line);
+  border-radius: 30px;
+  background: var(--paper);
+  color: var(--sage-deep);
+  font-size: 15px;
+  font-weight: 600;
+  transition: border-color 0.2s, color 0.2s;
+}
+.block a:hover {
+  border-color: var(--clay);
+  color: var(--clay-deep);
+}

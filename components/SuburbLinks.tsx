@@ -6,10 +6,8 @@ import { suburbPath, type SuburbData } from '@/data/suburbs'
  * A run of suburb names as prose — "Armadale, Toorak and Malvern" — each one
  * linked to its own page.
  *
- * Suburb pages are kept out of the main menu, so sentences are how the rest of
- * the site reaches them: the areas line on a service page or guide, and the
- * nearby line on another suburb page. This is the one place that list is
- * punctuated, so all three read the same way.
+ * For a guide's areas line, where the list belongs inside a sentence. Where it
+ * stands on its own, use <SuburbBlock>.
  */
 export default function SuburbLinks({ suburbs, linkClassName }: { suburbs: SuburbData[]; linkClassName?: string }) {
   return (

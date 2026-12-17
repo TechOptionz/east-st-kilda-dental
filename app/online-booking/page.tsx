@@ -8,7 +8,7 @@ import CallbackForm from '@/components/CallbackForm'
 import GetInTouch from '@/components/GetInTouch'
 import MapEmbed from '@/components/MapEmbed'
 import { withSocial } from '@/lib/seo'
-import { BOOKING_URL, business, fullAddress, SITE_URL, telHref } from '@/lib/business'
+import { BOOKING_URL, GOOGLE_MAP_EMBED_URL, business, fullAddress, SITE_URL, telHref } from '@/lib/business'
 import { breadcrumbId, pageSchema } from '@/lib/schema'
 
 export const metadata: Metadata = withSocial({
@@ -128,7 +128,7 @@ export default function BookingPage() {
           <div className="loc-grid">
             <MapEmbed
               className="reveal"
-              src={`https://www.google.com/maps?q=${encodeURIComponent(`${business.name}, ${fullAddress}`)}&output=embed`}
+              src={GOOGLE_MAP_EMBED_URL}
               title={`${business.name} — ${fullAddress}`}
               style={{ minHeight: '340px', borderRadius: '18px' }}
             />
@@ -137,7 +137,7 @@ export default function BookingPage() {
                 <b style={{ color: 'var(--ink)' }}>{fullAddress}</b>
               </p>
               <p style={{ fontSize: '14.5px', marginBottom: '18px' }}>
-                On the corner of Orrong Road, where St Kilda East, Windsor, Armadale and Caulfield meet. Off-street parking off Orrong Road &middot; Trams 5 &amp; 64 and bus 220 nearby &middot; Armadale station a 10&ndash;15 minute walk.
+                On the corner of Orrong Road, where St Kilda East, Windsor, Armadale and Caulfield meet. Off-street parking off Orrong Road &middot; Trams 5 &amp; 64 and bus 604 nearby &middot; Armadale station a 10&ndash;15 minute walk.
               </p>
               <ul className="hours">
                 <li><span>Monday</span><b>8.30am &ndash; 5.00pm</b></li>

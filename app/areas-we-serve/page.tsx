@@ -130,7 +130,7 @@ export default function AreasWeServePage() {
           <div className="eyebrow">Getting here</div>
           <h2>Simple to reach, easy to park</h2>
           <p style={{ fontSize: '18px', marginTop: '14px' }}>
-            We&apos;re on Dandenong Road at the corner of Orrong Road, with free off-street parking off Orrong Road. Trams 5 and 64 run along Dandenong Road, and Balaclava Station on the Sandringham line is close by.
+            We&apos;re on Dandenong Road at the corner of Orrong Road, with free off-street parking off Orrong Road. Trams 5 and 64 stop at our corner, and Armadale station is a 10&ndash;15 minute walk.
           </p>
         </div>
       </section>
