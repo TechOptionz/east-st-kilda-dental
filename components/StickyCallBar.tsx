@@ -20,7 +20,7 @@ export default function StickyCallBar() {
     <a
       href={telHref}
       className="sticky-call"
-      aria-label={`Call ${business.name} now on ${business.telephoneDisplay}`}
+      aria-label={`Call now ${business.telephoneDisplay}, ${business.name}`}
       data-analytics-location="sticky-call-bar"
     >
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">

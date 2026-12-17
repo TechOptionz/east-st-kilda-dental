@@ -22,7 +22,7 @@
   --cream-2:#F1EFEA;
   --ink:#2C2A26;
   --ink-soft:#5E584E;
-  --ink-faint:#8A8478;
+  --ink-faint:#6E685D; /* the lightest ink text may be: 4.5:1 or better on paper, cream and sage-tint */
   --line:rgba(44,42,38,.12);
   --line-soft:rgba(44,42,38,.07);
   --white:#ffffff;
@@ -3371,7 +3371,7 @@ body{overflow-x:hidden;max-width:100%;}
 @keyframes embed-spin{to{transform:rotate(360deg);}}
 @media(prefers-reduced-motion:reduce){.embed-spinner{animation:none;}.embed-placeholder{transition:none;}}
 .book-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;}
-.book-col h3{font-size:24px;margin:14px 0 10px;}
+.book-col h2,.book-col h3{font-size:24px;line-height:1.2;margin:14px 0 10px;}
 .book-col p{font-size:16px;line-height:1.6;margin:0 0 20px;}
 .book-form{margin-top:4px;display:grid;grid-template-columns:1fr 1fr;gap:12px;}
 .book-form input,.book-form select{padding:13px 16px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font-family:var(--body);font-size:15px;width:100%;}
@@ -4532,8 +4532,6 @@ button.topic-tag{font-family:var(--body);line-height:inherit;cursor:pointer;}
   color:var(--ink);
   margin:0 0 10px;
 }
-/* --ink-soft, not --ink-faint: the faint token is 3.7:1 on white and fails
-   AA at body size. */
 .offers-body{font-size:15.5px;line-height:1.65;color:var(--ink-soft);margin:0;}
 .offers-fine{
   font-family:var(--display);

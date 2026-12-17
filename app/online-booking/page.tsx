@@ -83,7 +83,7 @@ export default function BookingPage() {
           <div className="book-grid">
             <div className="book-col reveal">
               <div className="eyebrow">Prefer to talk?</div>
-              <h3>Call our friendly team</h3>
+              <h2>Call our friendly team</h2>
               <p>Happy to help you find a time, answer a question, or sort an urgent appointment. Just say if you&apos;re nervous or it&apos;s been a while.</p>
               <a className="btn" href={telHref}>Call {business.telephoneDisplay}</a>
               <p style={{ fontSize: '14px', color: 'var(--ink-faint)', marginTop: '14px' }}>
@@ -92,7 +92,7 @@ export default function BookingPage() {
             </div>
             <div className="book-col reveal">
               <div className="eyebrow">Rather we called you?</div>
-              <h3>Ask us to call you back</h3>
+              <h2>Ask us to call you back</h2>
               <p>Leave your details and we&apos;ll call to find a time that suits.</p>
               <CallbackForm
                 className="book-form"
